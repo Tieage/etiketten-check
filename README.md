@@ -3,7 +3,14 @@
 Erklärt Zutatenlisten von Lebensmitteln in einfacher Sprache: Zusatzstoffe, E-Nummern, Fachbegriffe, Allergene – mit Hinweisen passend zum eigenen Profil.
 
 ## Stand
-**Phase 1 – Prototyp:** eine einzelne Seite (`index.html`) ohne Build-Schritt.
+**Phase 2 – Web-App mit Barcode-Scan** (kein Build-Schritt, reine HTML/CSS/JS-Module):
+- Barcode scannen per Kamera, Nummer eintippen oder Barcode-Foto wählen (funktioniert auch auf dem iPhone dank zxing-wasm)
+- Produktdaten aus Open Food Facts: Name, Marke, Zutaten, Allergene, Zusatzstoffe, Nutri-Score, NOVA, Nährwerte
+- Nährwert-Ampel (Schwellenwerte der britischen Food Standards Agency, getrennt für Speisen und Getränke)
+- Verlauf der letzten 8 Produkte, offline lesbar; als App installierbar (Manifest + Service Worker)
+- Direktaufruf mit `?code=4006381333931`
+
+Aus Phase 1:
 - Zutatenliste einfügen oder Etikett fotografieren (Foto-Erkennung über Claude, nur in der Claude-Artifact-Ansicht)
 - Lexikon mit ~130 Einträgen (Zusatzstoffe, Zutaten, Funktionsklassen, Etikett-Wissen)
 - 14 Hauptallergene inkl. „Kann Spuren enthalten“, Vegan/Vegetarisch-Check
@@ -11,9 +18,34 @@ Erklärt Zutatenlisten von Lebensmitteln in einfacher Sprache: Zusatzstoffe, E-N
 
 ## Fahrplan
 1. **Phase 1 (fertig):** Prototyp mit Lexikon
-2. **Phase 2:** Eigenständige Web-App (PWA): Barcode-Scan per Kamera + Open Food Facts API
+2. **Phase 2 (fertig, ungetestet mit echten Geräten):** Eigenständige Web-App (PWA): Barcode-Scan per Kamera + Open Food Facts API
 3. **Phase 3:** Lexikon auf ~300 Zusatzstoffe / ~100 Begriffe, Quellen pro Eintrag, Alternativen vorschlagen, Mehrsprachigkeit
 4. **Phase 4:** Nutzertests, Veröffentlichung, fehlende Produkte an Open Food Facts zurückmelden
 
 ## Hinweis
 Die Texte fassen Bewertungen von EFSA, BfR, Verbraucherzentrale und EU-Recht (VO 1333/2008, VO 1169/2011) vereinfacht zusammen. Kein Ersatz für ärztliche oder Ernährungsberatung. Vor einer Veröffentlichung fachlich gegenlesen lassen.
+
+## Aufbau
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Seitengerüst |
+| `css/app.css` | Gestaltung |
+| `js/lexikon.js` | Lexikon, Allergene, Erkennungsmuster |
+| `js/analyse.js` | Zerlegt Zutatenlisten, gleicht mit dem Lexikon ab |
+| `js/off.js` | Open-Food-Facts-Abfrage, Barcode-Prüfziffer |
+| `js/scanner.js` | Kamera- und Foto-Barcode-Erkennung |
+| `js/app.js` | Oberfläche |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Installierbare App, offline |
+| `vendor/barcode-detector/` | barcode-detector 3.2.4 + zxing-wasm 3.1.7 (MIT), siehe LICENSES.txt |
+
+## Lokal starten
+Die App nutzt JavaScript-Module und braucht deshalb einen kleinen Webserver (nicht per Doppelklick öffnen):
+
+```bash
+python3 -m http.server 8000
+```
+
+Dann http://localhost:8000 öffnen. Die Kamera funktioniert nur über `https://` oder `localhost`.
+
+## Datenquellen
+Produktdaten: [Open Food Facts](https://world.openfoodfacts.org), Open Database License (ODbL) – Quelle muss genannt bleiben.

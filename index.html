@@ -2,103 +2,24 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Etiketten-Check</title>
-<meta name="claude:search" content="Ein Werkzeug, das die Zutatenliste von Lebensmitteln in einfacher Sprache erklärt. Man fügt die Zutaten ein oder lädt ein Foto des Etiketts hoch und sieht zu jedem Zusatzstoff, jeder E-Nummer und jedem Fachbegriff eine kurze Erklärung, Allergene und Hinweise passend zum eigenen Profil. Dazu ein durchsuchbares Lexikon. Ähnlich wie ein Lebensmittel-Scanner oder E-Nummern-Ratgeber.">
+<meta name="claude:search" content="Ein Werkzeug, das Lebensmitteletiketten in einfacher Sprache erklärt. Man scannt den Barcode, gibt ihn ein, fügt die Zutatenliste ein oder lädt ein Foto des Etiketts hoch und sieht zu jedem Zusatzstoff, jeder E-Nummer und jedem Fachbegriff eine kurze Erklärung, Allergene, Nährwert-Ampel, Nutri-Score und Hinweise passend zum eigenen Profil. Dazu ein durchsuchbares Lexikon. Ähnlich wie ein Lebensmittel-Scanner oder E-Nummern-Ratgeber.">
+<meta name="theme-color" content="#123f2d">
+<meta name="description" content="Zutatenlisten verstehen: Barcode scannen, Zusatzstoffe und Fachbegriffe in einfacher Sprache erklärt.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1813);--ink:light-dark(#14201a,#e8f0eb);--mut:light-dark(#56675e,#9db0a6);
---band:#123f2d;--bandink:#f2f7f3;--lime:#c9ef72;
---card:light-dark(#f2f6f3,#15231c);--line:light-dark(#d9e3dd,#26392f);
---ok:light-dark(#23824f,#62c891);--info:light-dark(#9a6300,#efb648);--warn:light-dark(#c13b17,#ff7b55);--ban:light-dark(#8c1515,#ff6b6b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-stretch:80%;line-height:1.05;margin:0}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-header{background:var(--band);color:var(--bandink)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:28px 0 18px}
-h1{font-size:clamp(34px,6vw,52px);font-weight:800}
-.top p{margin:8px 0 0;max-width:56ch;opacity:.9}
-.tabs{display:flex;gap:6px}
-.tabs button{background:transparent;border:1.5px solid #ffffff55;color:var(--bandink);padding:10px 18px;border-radius:999px;min-height:44px;font-weight:600}
-.tabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:#123f2d}
-main.wrap{padding-top:28px;padding-bottom:48px}
-.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border-radius:18px;padding:20px}
-label.h{display:block;font-weight:700;margin-bottom:6px}
-textarea{width:100%;min-height:190px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.btn{border:0;border-radius:12px;padding:11px 18px;min-height:44px;font-weight:700;background:var(--band);color:#fff}
-.btn.alt{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:600}
-.btn:disabled{opacity:.55;cursor:wait}
-.ex{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px}
-.small{font-size:13.5px;color:var(--mut)}
-.photo{display:inline-flex;align-items:center;gap:8px}
-.photo input{position:absolute;opacity:0;width:1px;height:1px}
-details.prof{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
-details summary{cursor:pointer;font-weight:700;min-height:32px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.chk{position:relative}
-.chk input{position:absolute;opacity:0;inset:0;margin:0}
-.chk span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14.5px;background:var(--bg)}
-.chk input:checked+span{background:var(--band);border-color:var(--band);color:#fff}
-.chk input:focus-visible+span{outline:3px solid var(--lime)}
-.gh{font-size:13.5px;font-weight:700;color:var(--mut);margin-top:6px}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.sum div{border-top:3px solid var(--band);padding-top:8px}
-.sum b{display:block;font-size:clamp(30px,5vw,44px);font-stretch:80%;line-height:1}
-.sum span{font-size:14px;color:var(--mut)}
-.veg{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14.5px;background:var(--card)}
-.alert{border:2px solid var(--warn);border-radius:16px;padding:14px 16px;margin-bottom:16px}
-.alert h3{font-size:22px;color:var(--warn);margin-bottom:6px}
-.alert ul{margin:0;padding-left:20px}
-.alert li{margin:4px 0}
-.alg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
-.alg span{background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 10px;font-weight:700;font-size:14.5px}
-.alg span.tr{background:transparent;color:var(--ink);border:1.5px dashed var(--mut);font-weight:500}
-h2{font-size:26px;margin:20px 0 10px}
-.cards{display:grid;gap:10px}
-.card{border:1.5px solid var(--line);border-left:6px solid var(--c,var(--ok));border-radius:14px;padding:12px 14px;background:var(--bg)}
-.card .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
-.card .hd b{font-size:18px}
-.code{font-weight:800;font-stretch:80%;color:var(--c)}
-.st{margin-left:auto;font-size:13px;font-weight:700;color:var(--c)}
-.fn{font-size:14px;color:var(--mut)}
-.card p{margin:6px 0 0}
-.card .ai{font-size:13px;color:var(--mut);margin-top:6px}
-.s-ok{--c:var(--ok)}.s-info{--c:var(--info)}.s-warn{--c:var(--warn)}.s-ban{--c:var(--ban)}
-.unk{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--card)}
-.unk .chips span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14.5px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mut);margin:-2px 0 10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}
-details.cls{margin-top:14px}
-details.cls dl{margin:8px 0 0}
-details.cls dt{font-weight:700}
-details.cls dd{margin:0 0 8px}
-.lexbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.lexbar input{flex:1 1 260px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px;background:var(--bg);font-size:16px}
-.lexgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
-footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:14px;color:var(--mut)}
-footer p{margin:6px 0;max-width:80ch}
-[hidden]{display:none!important}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px}
-@keyframes r{to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style>
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header>
+<header style="padding-top:env(safe-area-inset-top)">
  <div class="wrap top">
   <div>
    <h1>Etiketten-Check</h1>
-   <p>Zutatenliste einfügen oder abfotografieren – jede Zutat, jede E-Nummer und jeder Fachbegriff wird in einfacher Sprache erklärt.</p>
+   <p>Barcode scannen, Zutatenliste einfügen oder abfotografieren – jede Zutat, jede E-Nummer und jeder Fachbegriff wird in einfacher Sprache erklärt.</p>
   </div>
   <div class="tabs" role="tablist">
    <button role="tab" id="t-check" aria-selected="true">Prüfen</button>
@@ -110,6 +31,23 @@ footer p{margin:6px 0;max-width:80ch}
 <main class="wrap">
  <section id="v-check" class="grid">
   <div class="panel">
+   <div class="scan" id="scanBox">
+    <button class="btn big" id="scanBtn" hidden>Barcode scannen</button>
+    <div id="codeBox">
+     <label class="h" for="code">Barcode-Nummer</label>
+     <form class="code-in" id="codeForm">
+      <input id="code" inputmode="numeric" autocomplete="off" placeholder="z. B. 4008400402222">
+      <button class="btn" type="submit">Suchen</button>
+     </form>
+     <label class="btn alt photo" id="bcPhotoWrap" style="margin-top:10px">Barcode-Foto wählen
+      <input type="file" id="bcPhoto" accept="image/*">
+     </label>
+    </div>
+    <div class="note" id="scanNote" hidden>Barcode-Scan und Produktdaten aus Open Food Facts gibt es in der App-Version. In dieser Vorschau sind Kamera und Internetabfragen gesperrt – füge die Zutatenliste ein oder fotografiere das Etikett.</div>
+    <div class="small" id="scanMsg" aria-live="polite"></div>
+    <div id="histBox" hidden><div class="gh">Zuletzt gescannt</div><div class="hist" id="hist"></div></div>
+   </div>
+
    <label class="h" for="zt">Zutatenliste</label>
    <textarea id="zt" placeholder="z. B. Zucker, Weizenmehl, Palmfett, Emulgator: Lecithine (Soja) …"></textarea>
    <div class="row">
@@ -131,7 +69,7 @@ footer p{margin:6px 0;max-width:80ch}
     <div class="chips" id="pDi"></div>
     <div class="gh">Besondere Situationen</div>
     <div class="chips" id="pSi"></div>
-    <div class="small">Das Profil bleibt nur in diesem Browser gespeichert.</div>
+    <div class="small">Das Profil bleibt nur auf diesem Gerät gespeichert.</div>
    </details>
   </div>
 
@@ -147,382 +85,17 @@ footer p{margin:6px 0;max-width:80ch}
  </section>
 </main>
 
+<div class="cam" id="cam" hidden role="dialog" aria-label="Barcode scannen">
+ <div style="position:relative;min-height:0"><video id="camVideo" playsinline muted></video><div class="frame"></div></div>
+ <div class="bar"><span id="camStatus">Kamera wird gestartet …</span><button class="btn" id="camClose">Abbrechen</button></div>
+</div>
+
 <footer class="wrap">
  <p><b>Prototyp.</b> Die Erklärungen fassen Bewertungen von EFSA, BfR und Verbraucherzentrale sowie das EU-Lebensmittelrecht (VO 1333/2008, VO 1169/2011) vereinfacht zusammen. Sie ersetzen keine ärztliche oder Ernährungsberatung. Bei Allergien zählt immer die Packung.</p>
- <p>Barcode-Scan mit Daten aus Open Food Facts folgt in der eigenständigen App – in dieser Vorschau sind Kamera-Livebild und Internetabfragen gesperrt.</p>
+ <p>Produktdaten: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, freie Datenbank unter der Open Database License (ODbL). Nährwert-Ampel nach den Schwellenwerten der britischen Food Standards Agency. Barcode-Erkennung: zxing-cpp / zxing-wasm.</p>
 </footer>
 
-<script>
-{
-// ---------- Lexikon ----------
-// [typ, codes, aliase, name, funktion, status, flags, text]
-// typ: e=Zusatzstoff z=Zutat k=Funktionsklasse w=Wissen  status: ok|info|warn|ban
-// flags: v- nicht vegan, v? evtl. tierisch, k Kinder, a Asthma/Sulfit, n Niere, p PKU, s Schwangerschaft, l abführend
-const AZO='Synthetischer Azofarbstoff. Lebensmittel damit müssen den Hinweis tragen: „Kann Aktivität und Aufmerksamkeit bei Kindern beeinträchtigen.“ Bei empfindlichen Menschen sind Unverträglichkeiten möglich.';
-const L=[
-['e','E100','kurkumin|curcumin','Kurkumin','Farbstoff','ok','','Gelber Farbstoff aus der Kurkumawurzel.'],
-['e','E101','riboflavin','Riboflavin','Farbstoff','ok','','Vitamin B2 – färbt gelb.'],
-['e','E102','tartrazin','Tartrazin','Farbstoff','warn','k','Gelb. '+AZO],
-['e','E104','chinolingelb','Chinolingelb','Farbstoff','warn','k','Gelber synthetischer Farbstoff. Muss denselben Warnhinweis für Kinder tragen wie Azofarbstoffe.'],
-['e','E110','gelborange','Gelborange S','Farbstoff','warn','k','Orange. '+AZO],
-['e','E120','karmin|cochenille|karminsäure','Echtes Karmin','Farbstoff','info','v-','Roter Farbstoff, der aus Schildläusen gewonnen wird. Nicht vegan und für viele Vegetarier tabu. Selten allergische Reaktionen.'],
-['e','E122','azorubin','Azorubin','Farbstoff','warn','k','Rot. '+AZO],
-['e','E124','cochenillerot','Cochenillerot A','Farbstoff','warn','k','Rot – trotz des Namens nicht aus Läusen. '+AZO],
-['e','E129','allurarot','Allurarot AC','Farbstoff','warn','k','Rot. '+AZO],
-['e','E131','patentblau','Patentblau V','Farbstoff','ok','','Synthetischer blauer Farbstoff, zugelassen mit Höchstmengen.'],
-['e','E133','brillantblau','Brillantblau FCF','Farbstoff','ok','','Synthetischer blauer Farbstoff, z. B. in Süßwaren und Getränken.'],
-['e','E140|E141','chlorophyll','Chlorophylle','Farbstoff','ok','','Das Blattgrün der Pflanzen.'],
-['e','E150|E150a|E150b|E150c|E150d','zuckerkulör|zuckercouleur','Zuckerkulör','Farbstoff','info','','Brauner Farbstoff aus erhitztem Zucker, z. B. in Cola und Saucen. Bei den Varianten E150c und E150d kann der Stoff 4-MEI entstehen; die EU begrenzt seinen Gehalt.'],
-['e','E153','pflanzenkohle','Pflanzenkohle','Farbstoff','ok','','Schwarzer Farbstoff aus verkohlten Pflanzen.'],
-['e','E160a','carotin|beta-carotin|betacarotin','Carotine','Farbstoff','ok','','Orange Farbstoffe wie in Karotten; Vorstufe von Vitamin A.'],
-['e','E160b','annatto|bixin|norbixin','Annatto','Farbstoff','ok','','Orange Farbstoff aus den Samen des Orleanstrauchs, z. B. in Käse. Selten Allergien.'],
-['e','E160c','paprikaextrakt|capsanthin','Paprikaextrakt','Farbstoff','ok','','Roter Farbstoff aus Paprika.'],
-['e','E162','betanin|beetenrot','Betanin','Farbstoff','ok','','Roter Farbstoff aus Roter Bete.'],
-['e','E163','anthocyan','Anthocyane','Farbstoff','ok','','Rot-violette Farbstoffe aus Beeren, Trauben oder Rotkohl.'],
-['e','E170','calciumcarbonat','Calciumcarbonat','Farbstoff, Säureregulator','ok','','Kalk. Liefert nebenbei Calcium.'],
-['e','E171','titandioxid','Titandioxid','Weißpigment','ban','','Weißes Pigment. Seit 2022 in der EU in Lebensmitteln verboten, weil die EFSA eine erbgutschädigende Wirkung nicht ausschließen konnte. Taucht nur noch auf Importware oder alten Packungen auf.'],
-['e','E172','eisenoxid','Eisenoxide','Farbstoff','ok','','Rote, gelbe oder schwarze Farbpigmente, z. B. auf Dragees.'],
-['e','E200|E202|E203','sorbinsäure|kaliumsorbat|calciumsorbat|sorbat','Sorbinsäure / Sorbate','Konservierungsstoff','ok','','Hemmt Schimmel und Hefen, z. B. in Brot, Käse und Feinkostsalaten. Gilt als gut verträglich.'],
-['e','E210|E211|E212|E213','benzoesäure|natriumbenzoat|kaliumbenzoat|calciumbenzoat|benzoat','Benzoesäure / Benzoate','Konservierungsstoff','warn','a','Konserviert saure Lebensmittel wie Feinkostsalate und Softdrinks. Menschen mit Asthma oder Nesselsucht reagieren manchmal empfindlich (Pseudoallergie).'],
-['e','E220|E221|E222|E223|E224|E226|E227|E228','schwefeldioxid|natriummetabisulfit|kaliummetabisulfit|natriumsulfit|disulfit|sulfit|schweflige säure','Schwefeldioxid / Sulfite','Konservierungsstoff, Antioxidationsmittel','warn','a','Häufig in Wein, Trockenobst und Kartoffelprodukten. Gehört zu den 14 Hauptallergenen (Kennzeichnung ab 10 mg pro kg oder Liter). Kann bei Menschen mit Asthma Atembeschwerden auslösen.'],
-['e','E249|E250','natriumnitrit|kaliumnitrit|nitrit','Nitrit','Konservierungsstoff','warn','','Pökelt Wurst und Schinken: hält das Fleisch rosa und schützt vor gefährlichen Bakterien (Botulismus). Beim starken Erhitzen – Grillen, scharfes Braten – können Nitrosamine entstehen, die als krebserregend gelten. Gepökeltes daher nicht stark anbraten.'],
-['e','E251|E252','natriumnitrat|kaliumnitrat|salpeter','Nitrat','Konservierungsstoff','warn','','Wird im Fleisch langsam zu Nitrit umgewandelt (siehe Nitrit), v. a. in Rohschinken und Rohwurst.'],
-['e','E260|E261|E262','essigsäure|natriumacetat|kaliumacetat|natriumdiacetat','Essigsäure / Acetate','Säuerungsmittel','ok','','Der saure Bestandteil von Essig.'],
-['e','E270','milchsäure','Milchsäure','Säuerungsmittel','ok','','Entsteht bei Gärung, z. B. in Sauerkraut. Wird meist aus Pflanzen hergestellt – trotz des Namens in der Regel ohne Milch.'],
-['e','E290','kohlendioxid|kohlensäure','Kohlendioxid','Treibgas, Kohlensäure','ok','','Das Sprudeln in Getränken; auch als Schutzgas in Packungen.'],
-['e','E296','äpfelsäure|apfelsäure','Äpfelsäure','Säuerungsmittel','ok','','Fruchtsäure, die natürlich in Äpfeln vorkommt.'],
-['e','E300','ascorbinsäure|vitamin c','Ascorbinsäure','Antioxidationsmittel','ok','','Vitamin C. Schützt vor Verfärbung; in Wurst verbessert es das Pökeln und hemmt Nitrosamine.'],
-['e','E301|E302','natriumascorbat|calciumascorbat','Natriumascorbat','Antioxidationsmittel','ok','','Salz des Vitamin C, Wirkung wie Ascorbinsäure.'],
-['e','E304','ascorbylpalmitat','Ascorbylpalmitat','Antioxidationsmittel','ok','','Fettlösliche Form von Vitamin C, schützt Öle vor dem Ranzigwerden.'],
-['e','E306|E307|E308|E309','tocopherol|vitamin e','Tocopherole','Antioxidationsmittel','ok','','Vitamin E. Schützt Fette vor dem Ranzigwerden.'],
-['e','E320|E321','butylhydroxyanisol|butylhydroxytoluol|bha|bht','BHA / BHT','Antioxidationsmittel','info','','Synthetische Antioxidationsmittel, nur in wenigen Lebensmitteln mit niedrigen Höchstmengen erlaubt. Werden wissenschaftlich weiter beobachtet.'],
-['e','E322','lecithin|lezithin','Lecithine','Emulgator','ok','','Verbinden Fett und Wasser, z. B. in Schokolade. Meist aus Soja oder Sonnenblumen – stammt es aus Soja, muss das als Allergen genannt sein.'],
-['e','E325|E326|E327','natriumlactat|kaliumlactat|calciumlactat|laktat','Lactate','Säureregulator, Feuchthaltemittel','ok','','Salze der Milchsäure – trotz des Namens meist ohne Milch.'],
-['e','E330','citronensäure|zitronensäure','Citronensäure','Säuerungsmittel','ok','','Gibt sauren Geschmack und macht haltbar. Kommt natürlich in Zitrusfrüchten vor, wird heute mit Schimmelpilzen fermentiert. Häufig getrunken kann Säure den Zahnschmelz angreifen.'],
-['e','E331','natriumcitrat|trinatriumcitrat','Natriumcitrate','Säureregulator','ok','','Salze der Citronensäure; mildern den sauren Geschmack.'],
-['e','E332','kaliumcitrat','Kaliumcitrate','Säureregulator','ok','','Salze der Citronensäure.'],
-['e','E333','calciumcitrat','Calciumcitrate','Säureregulator','ok','','Salze der Citronensäure, liefern Calcium.'],
-['e','E334|E335|E336','weinsäure|tartrat|weinstein','Weinsäure','Säuerungsmittel','ok','','Fruchtsäure aus Trauben; Weinstein steckt auch in Backpulver.'],
-['e','E338','phosphorsäure','Phosphorsäure','Säuerungsmittel','info','n','Gibt Cola den sauren Geschmack. Viel Phosphat (Cola, Schmelzkäse, Wurst) belastet bei einer Nierenerkrankung die Nieren zusätzlich.'],
-['e','E339|E340|E341|E343|E450|E451|E452','natriumphosphat|kaliumphosphat|calciumphosphat|diphosphat|triphosphat|polyphosphat|phosphat','Phosphate','Säureregulator, Backtriebmittel, Schmelzsalz','info','n','Machen Backwaren locker, Schmelzkäse geschmeidig und halten Wurst saftig. Die EFSA hat 2019 eine tolerierbare Tagesmenge festgelegt, die Vielverzehrer – besonders Kinder – überschreiten können. Bei Nierenerkrankungen besonders auf Phosphat achten.'],
-['e','E400|E401|E402|E403|E404|E405','alginat|alginsäure','Alginate','Verdickungsmittel','ok','','Aus Braunalgen; machen Speisen sämig oder gelartig.'],
-['e','E406','agar-agar|agar','Agar-Agar','Geliermittel','ok','','Pflanzliche Gelatine-Alternative aus Rotalgen.'],
-['e','E407','carrageen|carrageenan','Carrageen','Verdickungsmittel','info','','Aus Rotalgen, z. B. in Pudding, Sahne und Pflanzendrinks. Zugelassen; die EFSA hat 2018 aber mehr Daten zur Darmverträglichkeit gefordert.'],
-['e','E410','johannisbrotkernmehl','Johannisbrotkernmehl','Verdickungsmittel','ok','','Aus den Samen des Johannisbrotbaums.'],
-['e','E412','guarkernmehl|guar','Guarkernmehl','Verdickungsmittel','ok','','Aus den Samen der Guarbohne.'],
-['e','E414','gummi arabicum|akaziengummi','Gummi arabicum','Verdickungsmittel','ok','','Harz der Akazie, z. B. in Fruchtgummis und Getränken.'],
-['e','E415','xanthan','Xanthan','Verdickungsmittel','ok','','Wird von Bakterien aus Zucker hergestellt; macht Saucen und Dressings sämig.'],
-['e','E418','gellan','Gellan','Geliermittel','ok','','Von Bakterien gebildetes Geliermittel.'],
-['e','E420|E421|E953|E965|E966|E967|E968','sorbit|sorbitol|mannit|isomalt|maltitol|maltit|lactit|xylitol|xylit|erythritol|erythrit','Zuckeralkohole','Süßungsmittel (Zuckeraustauschstoff)','info','l','Süßen mit weniger Kalorien und schonen die Zähne. Ab 10 % Anteil ist der Hinweis Pflicht: „Kann bei übermäßigem Verzehr abführend wirken.“ Erythrit wird am besten vertragen. Achtung: Xylit ist für Hunde giftig.'],
-['e','E422','glycerin','Glycerin','Feuchthaltemittel','ok','','Hält Lebensmittel weich und feucht.'],
-['e','E440','pektin','Pektine','Geliermittel','ok','','Aus Äpfeln oder Zitrusschalen, z. B. in Marmelade.'],
-['e','E460|E461|E463|E464','cellulose|zellulose|methylcellulose|hydroxypropylmethylcellulose','Cellulose','Trennmittel, Verdickungsmittel','ok','','Pflanzenfaser, die der Körper nicht verdaut; hält Pulver rieselfähig oder verdickt.'],
-['e','E466','carboxymethylcellulose|cellulosegummi','Carboxymethylcellulose','Verdickungsmittel','info','','Veränderte Pflanzenfaser. Zugelassen; Tierversuche deuten auf Effekte auf die Darmflora hin, beim Menschen ist das noch wenig erforscht.'],
-['e','E471','mono- und diglyceride|monoglyceride|diglyceride','Mono- und Diglyceride','Emulgator','info','v?','Machen Backwaren und Eis cremig und länger frisch. Können aus pflanzlichen oder tierischen Fetten stammen – ohne Vegan-Kennzeichnung ist das unklar.'],
-['e','E472|E472a|E472b|E472c|E472e','diacetylweinsäureester|milchsäureester|citronensäureester|essigsäureester','Ester von Mono- und Diglyceriden','Emulgator','info','v?','Abwandlungen von E471, z. B. in Brot und Brötchen für mehr Volumen. Herkunft der Fette (pflanzlich oder tierisch) meist unklar.'],
-['e','E476','polyglycerin-polyricinoleat|pgpr','PGPR','Emulgator','ok','','Aus Rizinusöl; macht Schokolade beim Verarbeiten flüssiger.'],
-['e','E500','natriumhydrogencarbonat|natriumcarbonat|natron','Natron','Backtriebmittel','ok','','Lockert Teig, indem es beim Backen Kohlendioxid freisetzt.'],
-['e','E501','kaliumcarbonat|pottasche','Pottasche','Backtriebmittel','ok','','Klassisches Triebmittel für Lebkuchen.'],
-['e','E503','ammoniumhydrogencarbonat|ammoniumcarbonat|hirschhornsalz','Hirschhornsalz','Backtriebmittel','ok','','Triebmittel für flache Gebäcke wie Lebkuchen und Spekulatius.'],
-['e','E508','kaliumchlorid','Kaliumchlorid','Salzersatz, Geliermittel','info','n','Wird als Ersatz für Kochsalz genutzt. Bei Nierenerkrankungen auf die Kaliummenge achten.'],
-['e','E509','calciumchlorid','Calciumchlorid','Festigungsmittel','ok','','Hält z. B. Gemüse in Konserven fest.'],
-['e','E551','siliciumdioxid|kieselsäure','Siliciumdioxid','Trennmittel','ok','','Verhindert Verklumpen in Pulvern, Gewürzen und Salz.'],
-['e','E575','glucono-delta-lacton','Glucono-delta-Lacton','Säuerungsmittel','ok','','Säuert langsam, z. B. in Tofu und Rohwurst.'],
-['e','E620|E621|E622|E623|E624|E625','mononatriumglutamat|natriumglutamat|glutaminsäure|glutamat','Glutamat','Geschmacksverstärker','info','','Verstärkt den herzhaften Geschmack (umami). Kommt auch natürlich vor, z. B. in Tomaten und Parmesan. Das „China-Restaurant-Syndrom“ ist wissenschaftlich nicht belegt; die EFSA hat 2017 aber eine Tageshöchstmenge empfohlen, die Vielesser überschreiten können.'],
-['e','E627|E631|E635','dinatriumguanylat|dinatriuminosinat|guanylat|inosinat|ribonukleotid','Guanylat / Inosinat','Geschmacksverstärker','info','v?','Meist zusammen mit Glutamat. Können aus Fleisch oder Fisch stammen. Menschen mit Gicht sollten sparsam sein (enthalten Purine).'],
-['e','E901','bienenwachs','Bienenwachs','Überzugsmittel','ok','v-','Glänzende Schutzschicht auf Süßigkeiten und Obst. Nicht vegan.'],
-['e','E903','carnaubawachs','Carnaubawachs','Überzugsmittel','ok','','Pflanzliches Wachs aus Palmblättern, gibt Glanz.'],
-['e','E904','schellack','Schellack','Überzugsmittel','ok','v-','Harz der Lackschildlaus, z. B. auf Schoko-Dragees und Äpfeln. Nicht vegan.'],
-['e','E920','cystein|l-cystein','L-Cystein','Mehlbehandlungsmittel','info','v?','Macht Teig geschmeidiger. Kann aus Federn oder Schweineborsten gewonnen werden, aber auch mikrobiell.'],
-['e','E941','stickstoff','Stickstoff','Schutzgas','ok','','Verdrängt Sauerstoff in der Packung, z. B. bei Chips.'],
-['e','E950','acesulfam','Acesulfam-K','Süßstoff','ok','','Rund 200-mal süßer als Zucker, kalorienfrei, wird oft mit anderen Süßstoffen kombiniert.'],
-['e','E951','aspartam','Aspartam','Süßstoff','warn','p','Etwa 200-mal süßer als Zucker. Enthält Phenylalanin – gefährlich für Menschen mit der Stoffwechselkrankheit Phenylketonurie (Pflichthinweis „enthält eine Phenylalaninquelle“). Die WHO-Krebsagentur stufte es 2023 als „möglicherweise krebserregend“ ein; die erlaubte Tagesmenge wurde nicht geändert.'],
-['e','E952','cyclamat','Cyclamat','Süßstoff','info','','In der EU mit vergleichsweise niedriger Tageshöchstmenge erlaubt, in den USA nicht zugelassen.'],
-['e','E954','saccharin','Saccharin','Süßstoff','ok','','Ältester Süßstoff, 300- bis 500-mal süßer als Zucker. Ein früherer Krebsverdacht aus Rattenversuchen gilt für Menschen als widerlegt.'],
-['e','E955','sucralose','Sucralose','Süßstoff','info','','Etwa 600-mal süßer als Zucker. Beim starken Erhitzen (ab etwa 120 °C) können unerwünschte Stoffe entstehen – das BfR rät vom Backen damit ab.'],
-['e','E960','steviolglycosid|stevia','Steviolglycoside','Süßstoff','ok','','Aus der Stevia-Pflanze gewonnen und aufgereinigt, etwa 300-mal süßer als Zucker.'],
-['e','E1404|E1410|E1412|E1413|E1414|E1420|E1422|E1440|E1442|E1450|E1451','modifizierte stärke|distärkephosphat|distärkeadipat|stärkeacetat|oxidierte stärke|hydroxypropylstärke','Modifizierte Stärke','Verdickungsmittel','ok','','Physikalisch oder chemisch veränderte Stärke, damit sie Hitze, Säure oder Einfrieren aushält. Hat nichts mit Gentechnik zu tun.'],
-['e','E1520','propylenglykol|propylenglycol','Propylenglykol','Trägerstoff','ok','','Lösungsmittel, vor allem in Aromen.'],
-// Zutaten
-['z','','glukose-fruktose-sirup|glucose-fructose-sirup|fruktose-glukose-sirup|fructose-glucose-sirup|isoglukose','Glukose-Fruktose-Sirup','Zucker','info','','Zuckersirup aus Stärke, meist aus Mais oder Weizen. Der zuerst genannte Zucker überwiegt. Wirkt im Körper wie normaler Zucker.'],
-['z','','glukosesirup|glucosesirup|glukose-sirup','Glukosesirup','Zucker','info','','Aus Stärke abgebauter Zuckersirup; hält Süßigkeiten weich und verhindert Kristalle.'],
-['z','','maltodextrin','Maltodextrin','Kohlenhydrat','info','','Aus Stärke abgebaute Zuckerketten. Schmeckt kaum süß, lässt den Blutzucker aber schnell steigen. Zählt rechtlich nicht als Zucker – kann daher auch in Produkten „ohne Zuckerzusatz“ stecken.'],
-['z','','dextrose|traubenzucker','Dextrose','Zucker','info','','Anderes Wort für Traubenzucker (Glukose); geht schnell ins Blut. In Wurst dient es als Futter für die Reifekulturen.'],
-['z','','invertzuckersirup|invertzucker','Invertzucker','Zucker','info','','Zucker, der in seine Bausteine Glukose und Fruktose gespalten ist; bleibt flüssig.'],
-['z','','fruktose|fructose|fruchtzucker','Fruktose','Zucker','info','','Fruchtzucker. In großen Mengen zugesetzt belastet er die Leber ähnlich wie anderer Zucker; manche Menschen vertragen ihn schlecht.'],
-['z','','laktose|lactose|milchzucker','Laktose','Zucker aus Milch','info','','Milchzucker. Menschen mit Laktoseintoleranz bekommen davon Bauchbeschwerden.'],
-['z','','zucker|saccharose','Zucker','Zucker','info','','Haushaltszucker. Die WHO empfiehlt höchstens 10 %, besser 5 % der täglichen Energie aus freiem Zucker – etwa 25 bis 50 g am Tag.'],
-['z','','fruchtsaftkonzentrat|saftkonzentrat','Fruchtsaftkonzentrat','Zutat, oft zum Süßen','info','','Fruchtsaft, dem Wasser entzogen wurde. Wird oft zum Süßen eingesetzt – der Zucker darin wirkt wie normaler Zucker.'],
-['z','','palmfett|palmöl|palmkernfett|palmkernöl','Palmfett','Pflanzliches Fett','info','','Bei Raumtemperatur fest, reich an gesättigten Fettsäuren. Der Anbau ist oft mit Regenwaldrodung verbunden; ein RSPO-Siegel zeigt zertifizierte Herkunft.'],
-['z','','gehärtet','Gehärtete Fette','Fett','warn','','Teilweise gehärtete Fette können Transfette enthalten, die das Herz-Kreislauf-Risiko erhöhen. In der EU seit 2021 auf 2 g pro 100 g Fett begrenzt. Vollständig gehärtete Fette enthalten kaum Transfette.'],
-['z','','kakaobutter','Kakaobutter','Pflanzliches Fett','ok','','Fett aus der Kakaobohne – trotz des Namens keine Milch.'],
-['z','','raucharoma','Raucharoma','Aroma','info','','Aus kondensiertem Rauch. Die EU lässt die meisten Raucharomen bis 2026 bzw. 2029 auslaufen, weil die EFSA eine erbgutschädigende Wirkung nicht ausschließen konnte.'],
-['z','','natürliches aroma|natürliche aromen|aromen|aroma','Aroma','Geschmack','info','','„Aroma“ allein kann aus natürlichen Quellen stammen oder künstlich hergestellt sein. „Natürliches Aroma“ stammt aus natürlichen Stoffen – aber nicht unbedingt aus der abgebildeten Frucht. Nur bei „natürliches Erdbeeraroma“ müssen mindestens 95 % aus Erdbeeren stammen.'],
-['z','','hefeextrakt','Hefeextrakt','Würze','info','','Würzmittel aus Hefe mit viel natürlichem Glutamat. Gilt nicht als Zusatzstoff – deshalb darf ein Produkt damit „ohne Geschmacksverstärker“ heißen.'],
-['z','','nitritpökelsalz','Nitritpökelsalz','Salz mit Konservierungsstoff','warn','','Speisesalz mit einem kleinen Anteil Natriumnitrit (E250). Siehe Nitrit: gepökelte Wurst nicht stark anbraten oder grillen.'],
-['z','','jodsalz|jodiertes speisesalz','Jodsalz','Salz','ok','','Speisesalz mit Jod. Hilft, Jodmangel vorzubeugen – Deutschland ist ein Jodmangelgebiet.'],
-['z','','speisesalz|kochsalz|meersalz|salz','Salz','Salz','info','','Natriumchlorid. Die WHO empfiehlt höchstens 5 g am Tag. Umrechnung: Natrium × 2,5 = Salz.'],
-['z','','koffein|coffein','Koffein','Wirkstoff','info','ks','Für Erwachsene gelten bis 400 mg am Tag als unbedenklich, in Schwangerschaft und Stillzeit bis 200 mg. Ab 150 mg pro Liter steht „Erhöhter Koffeingehalt“ auf dem Etikett; für Kinder nicht empfohlen.'],
-['z','','gelatine','Gelatine','Geliermittel (Zutat)','ok','v-','Aus Haut und Knochen von Schwein oder Rind (selten Fisch). Nicht vegetarisch. Rechtlich eine Zutat, deshalb ohne E-Nummer.'],
-['z','','milchpulver|magermilchpulver|vollmilchpulver|molkenpulver|süßmolkenpulver|molkenerzeugnis','Milch- und Molkenpulver','Zutat aus Milch','ok','','Getrocknete Milch oder Molke – günstige Milchbestandteile für Geschmack und Bräunung. Enthält Laktose.'],
-['z','','butterreinfett|butterfett','Butterreinfett','Fett aus Milch','ok','','Butter, der Wasser und Eiweiß entzogen wurde.'],
-['z','','maisstärke|weizenstärke|kartoffelstärke|reisstärke|stärke','Stärke','Bindemittel','ok','','Unveränderte Stärke aus Mais, Weizen oder Kartoffeln – bindet und verdickt. Weizenstärke kann Spuren von Gluten enthalten.'],
-['z','','vollkorn','Vollkorn','Zutat','ok','','Das ganze Korn mit Schale und Keimling – mehr Ballaststoffe, Vitamine und Mineralstoffe als Weißmehl.'],
-['z','','reifekultur|starterkultur|schutzkultur','Reifekulturen','Mikroorganismen','ok','','Nützliche Bakterien, die Salami oder Käse reifen lassen und Aroma bilden.'],
-['z','','gewürzextrakt|gewürze|gewürz','Gewürze','Sammelbegriff','ok','','Gewürze und Kräuter unter 2 % Anteil dürfen einfach als „Gewürze“ zusammengefasst werden.'],
-['z','','pflanzliche konzentrate|färbende|spirulina|färberdistel','Färbende Lebensmittel','Farbe','ok','','Konzentrate aus Pflanzen wie Spirulina oder Karotte. Rechtlich keine Zusatzstoffe, daher ohne E-Nummer.'],
-['z','','pflanzliches fett|pflanzliche fette|pflanzliche öle|pflanzenöl','Pflanzliches Fett','Fett','info','','Die Pflanzenart muss dabeistehen (z. B. Raps, Palme, Kokos). Steht sie nicht dabei, lohnt ein genauer Blick.'],
-['z','','süßungsmittel','Süßungsmittel','Funktionsklasse','ok','','Süßstoffe (kalorienfrei) oder Zuckeraustauschstoffe. Lebensmittel damit tragen den Hinweis „mit Süßungsmitteln“.'],
-// Funktionsklassen
-['k','','emulgator','Emulgator','Funktionsklasse','ok','','Verbindet Fett und Wasser, die sich sonst trennen würden.'],
-['k','','säuerungsmittel','Säuerungsmittel','Funktionsklasse','ok','','Macht sauer und oft haltbarer.'],
-['k','','säureregulator','Säureregulator','Funktionsklasse','ok','','Hält den Säuregrad stabil.'],
-['k','','backtriebmittel|backpulver','Backtriebmittel','Funktionsklasse','ok','','Lässt Teig aufgehen, indem es Gas bildet.'],
-['k','','konservierungsstoff|konservierungsmittel','Konservierungsstoff','Funktionsklasse','ok','','Hemmt Bakterien, Hefen und Schimmel.'],
-['k','','antioxidationsmittel','Antioxidationsmittel','Funktionsklasse','ok','','Schützt vor Ranzigwerden und Verfärbung durch Sauerstoff.'],
-['k','','verdickungsmittel','Verdickungsmittel','Funktionsklasse','ok','','Macht flüssige Lebensmittel dicker und sämiger.'],
-['k','','geliermittel','Geliermittel','Funktionsklasse','ok','','Lässt Flüssigkeiten fest werden (Gelee, Fruchtgummi).'],
-['k','','stabilisator','Stabilisator','Funktionsklasse','ok','','Hält Konsistenz und Farbe über die Lagerzeit stabil.'],
-['k','','süßstoff','Süßstoff','Funktionsklasse','ok','','Viel süßer als Zucker, liefert kaum Kalorien.'],
-['k','','farbstoff','Farbstoff','Funktionsklasse','ok','','Gibt oder erhält Farbe.'],
-['k','','geschmacksverstärker','Geschmacksverstärker','Funktionsklasse','ok','','Verstärkt vorhandenen Geschmack, vor allem herzhaften.'],
-['k','','überzugsmittel','Überzugsmittel','Funktionsklasse','ok','','Glänzende Schutzschicht auf Süßigkeiten oder Obst.'],
-['k','','trennmittel|rieselhilfe','Trennmittel','Funktionsklasse','ok','','Verhindert Verklumpen und Zusammenkleben.'],
-['k','','feuchthaltemittel','Feuchthaltemittel','Funktionsklasse','ok','','Verhindert Austrocknen.'],
-['k','','mehlbehandlungsmittel','Mehlbehandlungsmittel','Funktionsklasse','ok','','Verbessert die Backeigenschaften von Mehl.'],
-['k','','schmelzsalz','Schmelzsalz','Funktionsklasse','ok','','Macht Schmelzkäse glatt und streichfähig.'],
-['k','','packgas|treibgas|schutzgas','Packgas','Funktionsklasse','ok','','Gas in der Packung oder Sprühdose, z. B. Stickstoff oder Kohlendioxid.'],
-// Wissen
-['w','','','Reihenfolge der Zutaten','Etikett lesen','ok','','Die Zutaten stehen nach Gewicht sortiert: Was vorne steht, ist am meisten drin. Steht Zucker an erster Stelle, besteht das Produkt größtenteils aus Zucker.'],
-['w','','','Prozentangaben (QUID)','Etikett lesen','ok','','Wird eine Zutat im Namen oder Bild hervorgehoben („Erdbeerjoghurt“), muss ihr Anteil in Prozent angegeben werden.'],
-['w','','','E-Nummern','Etikett lesen','ok','','Das „E“ steht für Europa. Jede Nummer ist ein in der EU geprüfter und zugelassener Zusatzstoff. Er muss mit seiner Funktion genannt werden, z. B. „Emulgator: Lecithine“ oder „Emulgator E322“.'],
-['w','','','Die 14 Hauptallergene','Allergene','ok','','Glutenhaltiges Getreide, Krebstiere, Eier, Fisch, Erdnüsse, Soja, Milch (inkl. Laktose), Schalenfrüchte (Nüsse), Sellerie, Senf, Sesam, Schwefeldioxid/Sulfite, Lupinen und Weichtiere. Sie müssen in der Zutatenliste hervorgehoben sein, z. B. fett gedruckt.'],
-['w','','','„Kann Spuren von … enthalten“','Allergene','ok','','Freiwilliger Hinweis auf mögliche ungewollte Übertragung, z. B. über dieselbe Produktionsanlage. Gesetzlich nicht geregelt. Für Menschen mit schwerer Allergie trotzdem ernst nehmen.'],
-['w','','','Mindesthaltbarkeitsdatum (MHD)','Datum','ok','','„Mindestens haltbar bis“: Bis dahin garantiert der Hersteller Qualität. Danach oft noch gut – anschauen, riechen, probieren.'],
-['w','','','Verbrauchsdatum','Datum','ok','','„Zu verbrauchen bis“ bei leicht verderblichem Hackfleisch oder Fisch. Danach nicht mehr essen – es geht um Sicherheit, nicht Qualität.'],
-['w','','','Zuckerarm, zuckerfrei, ohne Zuckerzusatz','Werbeaussagen','ok','','„Zuckerarm“: höchstens 5 g pro 100 g (2,5 g pro 100 ml bei Getränken). „Zuckerfrei“: höchstens 0,5 g. „Ohne Zuckerzusatz“: nichts zum Süßen zugesetzt – kann aber von Natur aus viel Zucker enthalten, etwa aus Obst.'],
-['w','','','Laktosefrei','Werbeaussagen','ok','','In Deutschland üblicherweise weniger als 0,1 g Laktose pro 100 g.'],
-['w','','','Nutri-Score','Kennzeichnung','ok','','Bewertet die Nährwerte von A (grün) bis E (rot) – sinnvoll zum Vergleich innerhalb einer Produktgruppe, z. B. Müsli mit Müsli. Freiwillig.'],
-['w','','','Brennwert: kJ und kcal','Nährwerte','ok','','Zwei Einheiten für Energie. 1 kcal = 4,184 kJ. Umgangssprachlich meint „Kalorien“ meist kcal.'],
-['w','','','„Ohne Gentechnik“','Siegel','ok','','Freiwilliges Siegel. Bei tierischen Produkten heißt es: Die Tiere bekamen eine festgelegte Zeit lang kein gentechnisch verändertes Futter.'],
-['w','','','„Ohne Zusatzstoffe“ / Clean Label','Werbeaussagen','ok','','Statt E-Nummern nutzen Hersteller oft Zutaten mit ähnlicher Wirkung – z. B. Hefeextrakt statt Glutamat oder Acerolapulver statt Ascorbinsäure.'],
-].map((r,i)=>({i,t:r[0],c:r[1]?r[1].split('|'):[],a:r[2]?r[2].split('|'):[],n:r[3],f:r[4],s:r[5],g:r[6],x:r[7]}));
-
-// Grundzutaten ohne eigene Karte (zählen nur als Zutat)
-const PLAIN='wasser|trinkwasser|weizenmehl|roggenmehl|dinkelmehl|mehl|haferflocken|kakaomasse|kakaopulver|kakao|vollmilch|magermilch|milch|sahne|butter|eier|vollei|eigelb|honig|schweinefleisch|rindfleisch|fleisch|speck|knoblauch|zwiebeln|zwiebel|pfeffer|paprika|vanille|zimt|tomaten|rapsöl|sonnenblumenöl|olivenöl|kokosfett|haselnüsse|haselnuss|mandeln|erdnüsse|reis|mais|kartoffeln|äpfel|apfel|erdbeeren|erdbeere|himbeere|kirschen|kirsche|zitrone|orange|banane|himbeeren|hefe|rauch|essig|senf|sellerie|sesam|joghurt|käse|quark|sojabohnen|soja|rohrzucker'.split('|');
-
-const STAT={ban:['In der EU verboten',0],warn:['Achtung',1],info:['Gut zu wissen',2],ok:['Gilt als unbedenklich',3]};
-
-// Aliase, längste zuerst
-const ALIAS=[];
-L.forEach(e=>e.a.forEach(a=>ALIAS.push([a,e.i])));
-PLAIN.forEach(a=>ALIAS.push([a,-1]));
-ALIAS.sort((x,y)=>y[0].length-x[0].length);
-const CODE={};L.forEach(e=>e.c.forEach(c=>CODE[c.toLowerCase()]=e.i));
-
-// Allergene
-const AL=[
-['gluten','Gluten',/weizen|roggen|gerste|hafer|dinkel|kamut|grünkern|emmer|einkorn|gluten/],
-['krebs','Krebstiere',/garnele|krabbe|krebs|hummer|shrimp|langust|scampi/],
-['ei','Eier',/eier|vollei|hühnerei|eigelb|eiklar|eipulver|(^|[^a-zäöüß])ei(weiß|weiss)?([^a-zäöüß]|$)/],
-['fisch','Fisch',/fisch|lachs|sardelle|kabeljau|hering|makrele|forelle|anchovi/],
-['erdnuss','Erdnüsse',/erdnuss|erdnüss/],
-['soja','Soja',/soja/],
-['milch','Milch',/milch|laktose|lactose|butter|sahne|rahm|molke|käse|joghurt|quark|kasein|casein|ghee/],
-['nuss','Schalenfrüchte',/mandel|haselnuss|haselnüss|walnuss|walnüss|cashew|pekan|paranuss|pistazie|macadamia/],
-['sellerie','Sellerie',/sellerie/],
-['senf','Senf',/senf/],
-['sesam','Sesam',/sesam/],
-['sulfit','Sulfite',/schwefeldioxid|sulfit|e ?22[0-8](?!\d)/],
-['lupine','Lupinen',/lupine/],
-['weich','Weichtiere',/muschel|tintenfisch|kalmar|schnecke|auster|sepia|oktopus/],
-];
-const prepAl=s=>s.replace(/buchweizen|kakaobutter|sheabutter|kokosmilch|milchsäure|erdmandel|muskatnuss/g,' ').replace(/erdnussbutter/g,'erdnuss').replace(/(mandel|hafer|soja|reis|kokos|cashew)milch/g,'$1drink').replace(/(natrium|kalium|calcium)?lact?at/g,' ');
-const MEAT=/fleisch|schwein|rindfleisch|rinder|kalbfleisch|lamm|huhn|hühner(?!ei)|hähnchen|pute|truthahn|speck|schinken|gelatine|schmalz|talg|karmin|cochenille|e ?120(?!\d)/;
-const ANIMAL=/honig/;
-
-// Profil
-const PROF={al:AL.map(a=>[a[0],a[1]]),di:[['vegan','Vegan'],['vegi','Vegetarisch']],si:[['k','Für Kinder'],['a','Asthma / Sulfit-empfindlich'],['n','Nierenerkrankung'],['p','Phenylketonurie (PKU)'],['s','Schwanger / stillend']]};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let prof={};
-try{prof=JSON.parse(localStorage.getItem('ec-prof')||'{}')}catch(e){}
-const chip=(id,lab)=>`<label class="chk"><input type="checkbox" id="p-${id}"${prof[id]?' checked':''}><span>${esc(lab)}</span></label>`;
-$('#pAl').innerHTML=PROF.al.map(p=>chip(p[0],p[1])).join('');
-$('#pDi').innerHTML=PROF.di.map(p=>chip(p[0],p[1])).join('');
-$('#pSi').innerHTML=PROF.si.map(p=>chip(p[0],p[1])).join('');
-if(Object.values(prof).some(Boolean))$('#profBox').open=true;
-$('#profBox').addEventListener('change',e=>{
- if(!e.target.id.startsWith('p-'))return;
- prof[e.target.id.slice(2)]=e.target.checked;
- try{localStorage.setItem('ec-prof',JSON.stringify(prof))}catch(x){}
- run();
-});
-
-// Beispiele
-const EX=[
-['Schokokeks','Zutaten: Weizenmehl, Zucker, Palmfett, Kakaomasse, Kakaobutter, Glukose-Fruktose-Sirup, Vollmilchpulver, Süßmolkenpulver, Emulgatoren (Lecithine (Soja), Mono- und Diglyceride von Speisefettsäuren), Backtriebmittel (Natriumhydrogencarbonat, Diphosphate), Salz, Aroma. Kann Spuren von Haselnüssen und Ei enthalten.'],
-['Cola light','Wasser, Kohlensäure, Farbstoff E150d, Säuerungsmittel Phosphorsäure, Süßungsmittel (Aspartam, Acesulfam K), Aroma, Säureregulator Natriumcitrate, Koffein. Enthält eine Phenylalaninquelle.'],
-['Salami','Schweinefleisch, Speck, Nitritpökelsalz (Speisesalz, Konservierungsstoff: Natriumnitrit), Dextrose, Gewürze, Antioxidationsmittel: Natriumascorbat, Knoblauch, Reifekulturen, Raucharoma.'],
-['Fruchtgummi','Glukosesirup, Zucker, Gelatine, Dextrose, Fruchtsaftkonzentrat (Apfel, Erdbeere), Säuerungsmittel: Citronensäure, Aroma, pflanzliche Konzentrate (Färberdistel, Spirulina), Überzugsmittel: Bienenwachs, Carnaubawachs, Farbstoff: E120.'],
-];
-$('#exs').innerHTML=EX.map((x,i)=>`<button class="ex" data-ex="${i}">${esc(x[0])}</button>`).join('');
-$('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('#zt').value=EX[+b.dataset.ex][1];run();});
-
-// ---------- Analyse ----------
-const STOP=/^(und|von|aus|mit|enthält|enthalten|zutaten|sowie|teilweise|ganz|in|unterschiedlichen|anteilen|veränderlichen|gewichtsanteilen|speisefettsäuren|eine|phenylalaninquelle|k|i|ii|iii|der|die|das|zum|teil|vom)$/;
-function analyze(text){
- const low=text.toLowerCase();
- const sp=low.search(/kann\s+spuren/);
- const main=sp>=0?low.slice(0,sp):low, trace=sp>=0?low.slice(sp):'';
- const toks=main.replace(/\n/g,',').split(/[,;()\[\]]|:|\.(?=\s|$)/).map(t=>t.trim()).filter(Boolean);
- const hits=[],seen=new Set(),unk=[],cls=[];let n=0;
- for(const tok of toks){
-  let w=' '+tok.replace(/\*|\d+([.,]\d+)?\s?%/g,' ').replace(/\s+/g,' ')+' ';
-  let found=false,onlyCls=true;
-  w=w.replace(/e\s?-?(\d{3,4})\s?([a-f](?![a-zäöüß]))?/g,(m,d,l)=>{
-   const id=CODE['e'+d+(l||'')]??CODE['e'+d];
-   if(id!=null){if(!seen.has(id)){seen.add(id);hits.push(id)}}else unk.push('E'+d+(l||''));
-   found=true;onlyCls=false;return ' ';
-  });
-  for(const [a,id] of ALIAS){
-   if(!w.includes(a))continue;
-   w=w.split(a).join(' ');found=true;
-   if(id<0){onlyCls=false;continue}
-   if(L[id].t==='k'){if(!cls.includes(id))cls.push(id);continue}
-   onlyCls=false;
-   if(!seen.has(id)){seen.add(id);hits.push(id)}
-  }
-  const rest=w.replace(/[^a-zäöüß\s-]/g,' ').split(/\s+/).filter(x=>x.length>2&&!STOP.test(x)&&!/^-+$/.test(x));
-  if(rest.length&&(!found||rest.join('').length>3)){unk.push(rest.join(' '));onlyCls=false}
-  if(!onlyCls)n++;
- }
- const pm=prepAl(main),pt=prepAl(trace);
- const al=AL.filter(a=>a[2].test(pm)).map(a=>a[0]);
- const tr=AL.filter(a=>a[2].test(pt)&&!al.includes(a[0])).map(a=>a[0]);
- const why=[],maybe=[];
- let vegi=!MEAT.test(pm);
- if(MEAT.test(pm.replace(/gelatine|karmin|cochenille|e ?120/g,' ')))why.push('Fleisch oder Fisch');
- for(const k of ['milch','ei','fisch','krebs','weich'])if(al.includes(k))why.push(AL.find(a=>a[0]===k)[1]);
- if(ANIMAL.test(pm))why.push('Honig');
- for(const id of hits){const e=L[id];if(e.g.includes('v-'))why.push(e.n);if(e.g.includes('v?'))maybe.push(e.n)}
- if(!vegi&&!why.length)why.push('tierische Zutaten');
- return {hits,cls,unk:[...new Set(unk)].slice(0,30),al,tr,n,vegan:why.length?'no':maybe.length?'maybe':'yes',vegi,why:[...new Set(why)],maybe};
-}
-
-function card(e,ai){
- const st=STAT[e.s]||STAT.info;
- return `<article class="card s-${e.s}"><div class="hd">${e.c&&e.c.length?`<span class="code">${esc(e.c[0])}${e.c.length>1?'–'+esc(e.c[e.c.length-1]).slice(1):''}</span>`:''}<b>${esc(e.n)}</b><span class="st">${st[0]}</span></div><div class="fn">${esc(e.f)}</div><p>${esc(e.x)}</p>${ai?'<div class="ai">KI-Erklärung von Claude – nicht redaktionell geprüft.</div>':''}</article>`;
-}
-const alName=k=>AL.find(a=>a[0]===k)[1];
-
-let last=null;
-function run(){
- const txt=$('#zt').value.trim();
- const R=$('#res');
- if(!txt){R.innerHTML='<div class="panel"><h2 style="margin-top:0">Noch nichts zu prüfen</h2><p>Füge links eine Zutatenliste ein oder wähle ein Beispiel.</p></div>';last=null;return}
- const r=analyze(txt);last=r;
- const add=r.hits.filter(i=>L[i].t==='e').length;
- // Profil-Hinweise
- const msg=[];
- for(const k of r.al)if(prof[k])msg.push(`Enthält <b>${esc(alName(k))}</b>.`);
- for(const k of r.tr)if(prof[k])msg.push(`Kann Spuren von <b>${esc(alName(k))}</b> enthalten.`);
- if(prof.vegan&&r.vegan==='no')msg.push(`Nicht vegan: ${esc(r.why.join(', '))}.`);
- if(prof.vegan&&r.vegan==='maybe')msg.push(`Möglicherweise nicht vegan: ${esc(r.maybe.join(', '))} kann tierischen Ursprungs sein.`);
- if(prof.vegi&&!r.vegi)msg.push('Nicht vegetarisch: enthält Fleisch, Fisch, Gelatine oder Karmin.');
- const FL={k:'für Kinder',a:'bei Asthma / Sulfit-Empfindlichkeit',n:'bei Nierenerkrankung',p:'bei Phenylketonurie',s:'in Schwangerschaft und Stillzeit'};
- for(const id of r.hits){const e=L[id];for(const f of 'kanps')if(prof[f]&&e.g.includes(f))msg.push(`<b>${esc(e.n)}</b> – wichtig ${FL[f]}.`)}
- const sorted=[...r.hits].sort((a,b)=>STAT[L[a].s][1]-STAT[L[b].s][1]);
- const vegTxt={yes:'Keine tierischen Zutaten erkannt',maybe:'Vegan: unklar – '+r.maybe.join(', '),no:'Nicht vegan – '+r.why.join(', ')}[r.vegan];
- R.innerHTML=`
- <div class="sum"><div><b>${r.n}</b><span>Zutaten</span></div><div><b>${add}</b><span>Zusatzstoffe</span></div><div><b>${r.al.length}</b><span>Allergene</span></div></div>
- <div class="veg">${esc(vegTxt)}</div>
- ${msg.length?`<div class="alert"><h3>Für dich wichtig</h3><ul>${msg.map(m=>`<li>${m}</li>`).join('')}</ul></div>`:''}
- ${r.al.length||r.tr.length?`<div class="small">Allergene laut Zutatenliste</div><div class="alg">${r.al.map(k=>`<span>${esc(alName(k))}</span>`).join('')}${r.tr.map(k=>`<span class="tr">Spuren: ${esc(alName(k))}</span>`).join('')}</div>`:''}
- <h2>Was steckt drin?</h2>
- <div class="legend">${['ban','warn','info','ok'].map(s=>`<span class="s-${s}"><i></i>${STAT[s][0]}</span>`).join('')}</div>
- <div class="cards">${sorted.map(i=>card(L[i])).join('')||'<p class="small">Keine Einträge aus dem Lexikon erkannt.</p>'}</div>
- ${r.cls.length?`<details class="cls"><summary>Was bedeuten die Funktionsangaben? (${r.cls.map(i=>esc(L[i].n)).join(', ')})</summary><dl>${r.cls.map(i=>`<dt>${esc(L[i].n)}</dt><dd>${esc(L[i].x)}</dd>`).join('')}</dl></details>`:''}
- ${r.unk.length?`<div class="unk"><b>Nicht im Lexikon</b><div class="chips">${r.unk.map(u=>`<span>${esc(u)}</span>`).join('')}</div><button class="btn alt" id="aiBtn" ${S?'':'hidden'}>Von Claude erklären lassen</button><span class="small" id="aiMsg"></span><div class="cards" id="aiOut" style="margin-top:10px"></div></div>`:''}`;
-}
-
-// ---------- Claude (optional) ----------
-let S=null,busy=false;
-(async()=>{
- try{S=await window.claude?.use?.('sample')}catch(e){S=null}
- if(!S)return;
- const b=$('#aiBtn');if(b)b.hidden=false;
- const lim=await S.limits().catch(()=>null);
- if(lim?.images){$('#photoWrap').hidden=false;$('#photo').accept=lim.images.mediaTypes.join(',')}
-})();
-const ERR=c=>({not_granted:'Claude ist für diese Seite nicht freigegeben.',rate_limited:'Gerade zu viele Anfragen – bitte später noch einmal.',image_rejected:'Dieses Bild ging nicht – bitte ein anderes Foto (JPEG/PNG).',invalid_json:'Die Antwort war unvollständig – bitte noch einmal versuchen.'}[c]||'Das hat nicht geklappt – bitte noch einmal versuchen.');
-
-$('#res').addEventListener('click',async e=>{
- if(e.target.id!=='aiBtn'||!S||!last||busy)return;
- busy=true;const b=e.target;b.disabled=true;$('#aiMsg').innerHTML=' <span class="spin"></span> Claude denkt nach …';
- try{
-  const list=last.unk.slice(0,15);
-  const out=await S.json(`Du erklärst Zutaten von deutschen Lebensmitteletiketten für Laien. Erkläre jede der folgenden Angaben in 1–2 kurzen, sachlichen Sätzen in einfacher Sprache, Stand EU-Recht und Bewertungen von EFSA/BfR. Keine Panikmache. Wenn du dir unsicher bist oder es kein Lebensmittelbegriff ist, sag das ehrlich.\n\nAngaben:\n${list.map(x=>'- '+x).join('\n')}\n\nAntworte nur mit einem JSON-Array, ein Objekt pro Angabe: [{"name":"…","funktion":"z. B. Zutat, Verdickungsmittel","erklaerung":"…","status":"ok|info|warn"}]`);
-  const arr=Array.isArray(out)?out:[];
-  $('#aiOut').innerHTML=arr.map(o=>card({n:String(o.name||''),f:String(o.funktion||''),x:String(o.erklaerung||''),s:['ok','info','warn'].includes(o.status)?o.status:'info',c:[]},true)).join('');
-  $('#aiMsg').textContent='';b.hidden=true;
- }catch(err){$('#aiMsg').textContent=' '+ERR(err?.code);b.disabled=false;if(err?.code==='not_granted')b.hidden=true}
- busy=false;
-});
-
-$('#photo').addEventListener('change',async e=>{
- const f=e.target.files?.[0];if(!f||!S)return;
- const m=$('#photoMsg');m.innerHTML='<span class="spin"></span> Claude liest das Etikett …';
- try{
-  const out=await S.json('Das Foto zeigt die Verpackung eines Lebensmittels. Schreibe die Zutatenliste wortgetreu ab, inklusive Hinweisen wie „Kann Spuren von … enthalten“. Antworte nur mit JSON: {"produkt": "Name oder null", "zutaten": "die Zutatenliste oder null, falls keine lesbar ist"}',{images:[f]});
-  if(out&&typeof out.zutaten==='string'&&out.zutaten.trim()){
-   $('#zt').value=out.zutaten.trim();
-   $('#zt').dispatchEvent(new Event('input',{bubbles:true}));
-   m.textContent=(out.produkt&&out.produkt!=='null'?String(out.produkt)+' – ':'')+'Zutaten erkannt. Bitte kurz mit der Packung vergleichen.';
-   run();
-  }else m.textContent='Auf dem Foto war keine Zutatenliste lesbar. Versuch es näher und mit gutem Licht.';
- }catch(err){m.textContent=ERR(err?.code)}
- e.target.value='';
-});
-
-$('#go').addEventListener('click',run);
-$('#clear').addEventListener('click',()=>{$('#zt').value='';run();$('#zt').focus()});
-$('#zt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
-
-// ---------- Lexikon ----------
-const LF=[['all','Alle'],['e','Zusatzstoffe'],['z','Zutaten'],['k','Funktionen'],['w','Etikett-Wissen']];
-let lf='all';
-$('#lexF').innerHTML=LF.map(f=>`<button class="ex" data-f="${f[0]}" aria-pressed="${f[0]==='all'}">${f[1]}</button>`).join('');
-const lexRows=()=>{const q=$('#q').value.trim().toLowerCase().replace(/\s/g,'');return L.filter(e=>(lf==='all'||e.t===lf)&&(!q||(e.n+e.f+e.c.join('')+e.a.join('')+e.x).toLowerCase().replace(/\s/g,'').includes(q)))};
-function lex(){
- const r=lexRows();
- $('#lex').innerHTML=r.map(e=>card(e)).join('')||'<p>Nichts gefunden. Probiere einen anderen Begriff – oder prüfe die Zutat im Tab „Prüfen“ mit Claude.</p>';
- document.querySelectorAll('#lexF [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===lf));
-}
-$('#lexF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;lf=b.dataset.f;lex()});
-$('#q').addEventListener('input',lex);
-addEventListener('claude:export',e=>e.detail.setRows('#lex',lexRows().map(x=>({Code:x.c.join(', '),Name:x.n,Funktion:x.f,Bewertung:STAT[x.s][0],Erklärung:x.x}))));
-
-// Tabs
-function tab(t){
- const c=t==='check';
- $('#t-check').setAttribute('aria-selected',c);$('#t-lex').setAttribute('aria-selected',!c);
- $('#v-check').hidden=!c;$('#v-lex').hidden=c;
- if(!c)lex();
- if(location.hash!==(c?'':'#lexikon'))history.replaceState(null,'',c?location.pathname+location.search:'#lexikon');
-}
-$('#t-check').addEventListener('click',()=>tab('check'));
-$('#t-lex').addEventListener('click',()=>tab('lex'));
-addEventListener('hashchange',()=>tab(location.hash==='#lexikon'?'lex':'check'));
-
-// Start
-if(!$('#zt').value)$('#zt').value=EX[0][1];
-tab(location.hash==='#lexikon'?'lex':'check');
-run();
-let deb;$('#zt').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(run,400)});
-window.__ec={analyze,L};
-}
-</script>
+<script type="module" src="js/app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

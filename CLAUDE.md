@@ -1,9 +1,12 @@
 # Projektkontext für Claude
 
 - Sprache des Projekts und der UI: Deutsch, einfache Sprache.
-- `index.html` ist die ganze App (Phase 1): Lexikon im Array `L` (Format: [typ, codes, aliase, name, funktion, status, flags, text]), Analyse in `analyze()`, Allergene in `AL`.
+- Aufbau siehe README-Tabelle. Lexikon im Array `L` in `js/lexikon.js` (Format: [typ, codes, aliase, name, funktion, status, flags, text]), Analyse in `analyze()` (`js/analyse.js`), Allergene in `AL`.
   - typ: e=Zusatzstoff, z=Zutat, k=Funktionsklasse, w=Wissen; status: ok|info|warn|ban
   - flags: v- nicht vegan, v? evtl. tierisch, k Kinder, a Asthma/Sulfit, n Niere, p PKU, s Schwangerschaft, l abführend
 - Läuft auch als Claude-Artifact: https://claude.ai/artifact/8PVpfXaeMgrwpju62Jn7ub (Capability `sample` mit Bildern für Foto-Erkennung und KI-Erklärungen). Im Artifact sind Kamera und externe fetch-Aufrufe gesperrt.
 - Inhaltliche Regeln: sachlich, keine Panikmache, jede Aussage durch EFSA/BfR/EU-Recht gedeckt; Unsicheres als solches kennzeichnen.
-- Nächster Schritt: Phase 2 (PWA mit Barcode-Scan + Open Food Facts), siehe README.
+- `window.claude` vorhanden = Claude-Vorschau: Barcode-Teil wird ausgeblendet, Foto/KI über `sample` eingeblendet. Außerhalb ist es umgekehrt.
+- Testen: `python3 -m http.server` im Repo; Open Food Facts ist aus der Cloud-Umgebung nicht erreichbar, daher in Playwright per `route()` simulieren. Kamera-Test mit `--use-file-for-fake-video-capture` und einem Barcode-Video (.y4m).
+- Bei Änderungen an gecachten Dateien die Version `V` in `sw.js` erhöhen.
+- Nächster Schritt: Phase 3 (Lexikon ausbauen, Quellen pro Eintrag, Alternativen), siehe README.
