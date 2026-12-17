@@ -52,7 +52,7 @@ const profNames=()=>[...PROF.al,...PROF.di,...PROF.si].filter(p=>prof[p[0]]).map
 function item(e,{open=false,ai=false}={}){
  const code=e.c&&e.c.length?esc(e.c[0])+(e.c.length>1?'–'+esc(e.c[e.c.length-1]).slice(1):''):'';
  const loud=e.s==='warn'||e.s==='ban';
- return `<details class="item s-${e.s}"${open?' open':''}><summary><i class="dot"></i><span class="nm"><b>${esc(e.n)}</b>${e.f&&e.f!==e.n?`<span>${esc(e.f)}</span>`:''}</span>${loud?`<span class="tag">${STAT[e.s][0]}</span>`:code?`<span class="cd">${code}</span>`:''}</summary><div class="body"><p>${esc(e.x)}</p>${code&&loud?`<p class="fn">${code}</p>`:''}${ai?'<p class="fn">KI-Erklärung von Claude – nicht redaktionell geprüft.</p>':''}</div></details>`;
+ return `<details class="item s-${e.s}"${open?' open':''}><summary><span class="sm"><i class="dot"></i><span class="nm"><b>${esc(e.n)}</b>${e.f&&e.f!==e.n?`<span>${esc(e.f)}</span>`:''}</span>${loud?`<span class="tag">${STAT[e.s][0]}</span>`:code?`<span class="cd">${code}</span>`:''}</span></summary><div class="body"><p>${esc(e.x)}</p>${code&&loud?`<p class="fn">${code}</p>`:''}${ai?'<p class="fn">KI-Erklärung von Claude – nicht redaktionell geprüft.</p>':''}</div></details>`;
 }
 const legend=()=>`<div class="legend">${['warn','info','ok'].map(s=>`<span class="s-${s}">${STAT[s][0]}</span>`).join('')}</div>`;
 

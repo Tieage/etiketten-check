@@ -6,6 +6,11 @@
 <title>Etiketten-Check</title>
 <meta name="claude:search" content="Eine schlanke App, die Lebensmitteletiketten in einfacher Sprache erklärt. Man scannt den Barcode, gibt die Nummer ein oder fügt die Zutatenliste ein und sieht jede Zutat und E-Nummer als aufklappbare Liste, dazu Allergene, Nährwert-Ampel, Nutri-Score, bessere Alternativen und Hinweise passend zum eigenen Profil. Mit durchsuchbarem Lexikon. Ähnlich wie ein Lebensmittel-Scanner.">
 <meta name="theme-color" content="#123f2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Etiketten">
+<meta name="format-detection" content="telephone=no">
 <meta name="description" content="Zutatenlisten verstehen: Barcode scannen, Zusatzstoffe und Fachbegriffe in einfacher Sprache erklärt.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -48,7 +53,7 @@
   <div id="codeBox">
    <button class="primary" id="scanBtn" hidden><svg><use href="#i-scan"/></svg>Barcode scannen</button>
    <form class="field" id="codeForm" role="search">
-    <input id="code" inputmode="numeric" autocomplete="off" placeholder="Barcode-Nummer eingeben" aria-label="Barcode-Nummer">
+    <input id="code" inputmode="numeric" autocomplete="off" placeholder="Barcode-Nummer" aria-label="Barcode-Nummer">
     <button type="submit" aria-label="Produkt suchen"><svg><use href="#i-arrow"/></svg></button>
    </form>
   </div>
@@ -121,7 +126,7 @@
 </footer>
 
 <div class="cam" id="cam" hidden role="dialog" aria-label="Barcode scannen">
- <div style="position:relative;min-height:0"><video id="camVideo" playsinline muted></video><div class="frame"></div></div>
+ <div><video id="camVideo" playsinline muted></video><div class="frame"></div></div>
  <div class="cbar"><span id="camStatus">Kamera wird gestartet …</span><button class="btn" id="camClose">Abbrechen</button></div>
 </div>
 
