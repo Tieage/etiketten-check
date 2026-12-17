@@ -117,3 +117,10 @@ footer p{margin:6px 0;max-width:80ch}
 .cam .frame{position:absolute;left:50%;top:42%;width:min(78vw,420px);height:min(32vw,170px);transform:translate(-50%,-50%);border:3px solid var(--lime);border-radius:14px;box-shadow:0 0 0 100vmax #0007}
 .cam .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:#111;color:#fff}
 .cam .bar .btn{background:var(--lime);color:#123f2d}
+.alt{margin:-6px 0 18px}
+.altp{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;min-height:56px}
+.altp:hover{border-color:var(--band)}
+.altp .ns b{width:30px;height:30px;font-size:17px}
+.lexsrc{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.lexsrc ul{margin:6px 0 0;padding-left:20px}
+.lexsrc a{color:inherit}

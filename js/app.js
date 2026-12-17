@@ -1,7 +1,7 @@
 // Oberfläche des Etiketten-Checks.
 import {L,STAT,AL} from './lexikon.js';
 import {analyze,alName} from './analyse.js';
-import {lookup,validCode,productUrl} from './off.js';
+import {lookup,validCode,productUrl,alternatives} from './off.js';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -62,6 +62,7 @@ function prodHtml(p){
   return `<div class="r ${lv?'lv-'+lv:''}"><span>${lab}</span><span>${th?`<span class="bar"><i style="width:${w.toFixed(0)}%"></i></span>`:''}</span><span class="v">${fmt(v)} ${u}${lv?`<br><span class="lv">${lv}</span>`:''}</span></div>`;
  }).join('');
  return `<div class="prod">${img}<div><h2>${esc(p.name||'Unbenanntes Produkt')}</h2><div class="meta">${esc([p.brand,p.quantity].filter(Boolean).join(' · '))}${p.brand||p.quantity?' · ':''}${esc(p.code)}</div>${badges.length?`<div class="badges">${badges.join('')}</div>`:''}<div class="src">Daten von <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts</a> – von Freiwilligen gepflegt, bitte mit der Packung vergleichen.</div></div></div>
+ ${p.cats?.length&&!IN_CLAUDE&&p.nutriscore!=='a'?`<div class="alt" id="altBox"><button class="btn alt" id="altBtn">Bessere Alternativen finden</button><span class="small" id="altMsg"></span><div id="altList"></div></div>`:''}
  ${rows?`<h2>Nährwerte pro ${unit}</h2><div class="nut">${rows}</div><div class="small" style="margin:-10px 0 14px">Ampel nach den Schwellenwerten der britischen Food Standards Agency.</div>`:''}`;
 }
 
@@ -98,6 +99,20 @@ function run(){
  ${r.cls.length?`<details class="cls"><summary>Was bedeuten die Funktionsangaben? (${r.cls.map(i=>esc(L[i].n)).join(', ')})</summary><dl>${r.cls.map(i=>`<dt>${esc(L[i].n)}</dt><dd>${esc(L[i].x)}</dd>`).join('')}</dl></details>`:''}
  ${r.unk.length?`<div class="unk"><b>Nicht im Lexikon</b><div class="chips">${r.unk.map(u=>`<span>${esc(u)}</span>`).join('')}</div><button class="btn alt" id="aiBtn" ${S?'':'hidden'}>Von Claude erklären lassen</button><span class="small" id="aiMsg"></span><div class="cards" id="aiOut" style="margin-top:10px"></div></div>`:''}`;
 }
+
+// ---------- Alternativen ----------
+$('#res').addEventListener('click',async e=>{
+ const pick=e.target.closest('[data-alt]');
+ if(pick){show(pick.dataset.alt);return}
+ if(e.target.id!=='altBtn'||!prod)return;
+ const b=e.target,m=$('#altMsg');b.disabled=true;m.innerHTML=' <span class="spin"></span> Suche ähnliche Produkte …';
+ try{
+  const {cat,list}=await alternatives(prod);
+  if(!list.length){m.textContent=' In dieser Kategorie wurden keine Produkte mit besserem Nutri-Score gefunden.';return}
+  b.hidden=true;m.textContent='';
+  $('#altList').innerHTML=`<div class="small" style="margin:4px 0 8px">Gleiche Produktkategorie, besserer Nutri-Score – laut Open Food Facts. Antippen zum Prüfen:</div>`+list.map(x=>`<button class="altp" data-alt="${esc(x.code)}"><span class="ns ns-${esc(x.nutriscore)}"><b>${esc(x.nutriscore.toUpperCase())}</b></span><span><b>${esc(x.name)}</b><br><span class="small">${esc(x.brand)}</span></span></button>`).join('');
+ }catch(err){m.textContent=' Die Suche hat nicht geklappt – Open Food Facts ist gerade langsam. Bitte später noch einmal.';b.disabled=false}
+});
 
 // ---------- Barcode & Open Food Facts ----------
 const hist=store.get('ec-verlauf',[]);

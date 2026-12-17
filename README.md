@@ -9,6 +9,9 @@ Erklärt Zutatenlisten von Lebensmitteln in einfacher Sprache: Zusatzstoffe, E-N
 - Nährwert-Ampel (Schwellenwerte der britischen Food Standards Agency, getrennt für Speisen und Getränke)
 - Verlauf der letzten 8 Produkte, offline lesbar; als App installierbar (Manifest + Service Worker)
 - Direktaufruf mit `?code=4006381333931`
+- Bessere Alternativen: gleiche Kategorie, besserer Nutri-Score, in Deutschland verkauft (Open-Food-Facts-Suche)
+
+Online: https://tieage.github.io/etiketten-check/
 
 Aus Phase 1:
 - Zutatenliste einfügen oder Etikett fotografieren (Foto-Erkennung über Claude, nur in der Claude-Artifact-Ansicht)
@@ -19,7 +22,7 @@ Aus Phase 1:
 ## Fahrplan
 1. **Phase 1 (fertig):** Prototyp mit Lexikon
 2. **Phase 2 (fertig, ungetestet mit echten Geräten):** Eigenständige Web-App (PWA): Barcode-Scan per Kamera + Open Food Facts API
-3. **Phase 3:** Lexikon auf ~300 Zusatzstoffe / ~100 Begriffe, Quellen pro Eintrag, Alternativen vorschlagen, Mehrsprachigkeit
+3. **Phase 3 (in Arbeit):** ✅ Alternativen mit besserem Nutri-Score, ✅ Lexikon auf 210 Einträge (149 Zusatzstoffe), ✅ Quellenübersicht – offen: Quellen pro Eintrag, Mehrsprachigkeit, fachliches Gegenlesen
 4. **Phase 4:** Nutzertests, Veröffentlichung, fehlende Produkte an Open Food Facts zurückmelden
 
 ## Hinweis

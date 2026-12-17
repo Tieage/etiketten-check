@@ -39,6 +39,29 @@ export async function lookup(code){
   nova:[1,2,3,4].includes(+p.nova_group)?+p.nova_group:null,
   image:/^https:\/\//.test(p.image_front_small_url||'')?p.image_front_small_url:'',
   drink:(p.categories_tags||[]).includes('en:beverages'),
+  cats:(p.categories_tags||[]).filter(t=>/^en:[a-z0-9-]+$/.test(t)),
   nutr:{kcal:num('energy-kcal_100g'),fat:num('fat_100g'),sat:num('saturated-fat_100g'),carbs:num('carbohydrates_100g'),sugar:num('sugars_100g'),fiber:num('fiber_100g'),protein:num('proteins_100g'),salt:num('salt_100g')},
  };
+}
+
+// Ähnliche Produkte aus derselben Kategorie mit besserem Nutri-Score (nur in Deutschland verkauft).
+// Sucht zuerst in der genauesten Kategorie, dann eine Stufe allgemeiner. Höchstens 2 Anfragen.
+const RANK={a:1,b:2,c:3,d:4,e:5};
+export async function alternatives(p){
+ const cats=(p.cats||[]).slice(-2).reverse();
+ const limit=p.nutriscore?RANK[p.nutriscore]:3;
+ for(const cat of cats){
+  const url=`https://world.openfoodfacts.org/api/v2/search?categories_tags=${encodeURIComponent(cat)}&countries_tags=en:germany&fields=code,product_name,product_name_de,brands,nutriscore_grade,image_front_small_url&sort_by=popularity_key&page_size=50`;
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  let j;
+  try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}
+  finally{clearTimeout(t)}
+  const list=(j.products||[])
+   .filter(x=>x.code&&x.code!==p.code&&RANK[x.nutriscore_grade]&&RANK[x.nutriscore_grade]<limit&&(x.product_name_de||x.product_name))
+   .map((x,i)=>({code:String(x.code),name:x.product_name_de||x.product_name,brand:(x.brands||'').split(',')[0].trim(),nutriscore:x.nutriscore_grade,image:/^https:\/\//.test(x.image_front_small_url||'')?x.image_front_small_url:'',pop:i}))
+   .sort((a,b)=>RANK[a.nutriscore]-RANK[b.nutriscore]||a.pop-b.pop)
+   .slice(0,5);
+  if(list.length)return {cat,list};
+ }
+ return {cat:null,list:[]};
 }
