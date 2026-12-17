@@ -34,13 +34,13 @@
 </svg>
 
 <header class="bar"><div class="in">
- <button class="brand" id="home" aria-label="Etiketten-Check, Start"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 262) rotate(-12)"><path d="M-150-110h220l90 110-90 110h-220z" fill="#c9ef72"/><circle cx="70" cy="0" r="22" fill="#123f2d"/><path d="M-112-34h130M-112 4h150M-112 42h100" stroke="#123f2d" stroke-width="22" stroke-linecap="round"/></g></svg>Etiketten-Check</button>
+ <button class="brand" id="home" aria-label="Etiketten-Check, Start"><svg width="28" height="28" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 262) rotate(-12)"><path d="M-150-110h220l90 110-90 110h-220z" fill="#c9ef72"/><circle cx="70" cy="0" r="22" fill="#123f2d"/><path d="M-112-34h130M-112 4h150M-112 42h100" stroke="#123f2d" stroke-width="22" stroke-linecap="round"/></g></svg>Etiketten-Check</button>
 </div></header>
 
 <nav class="nav" aria-label="Bereiche">
- <button data-go="home"><svg><use href="#i-scan"/></svg>Prüfen</button>
- <button data-go="lexikon"><svg><use href="#i-book"/></svg>Lexikon</button>
- <button data-go="profil"><svg><use href="#i-user"/></svg>Profil</button>
+ <button data-go="home"><svg width="22" height="22" aria-hidden="true"><use href="#i-scan"/></svg>Prüfen</button>
+ <button data-go="lexikon"><svg width="22" height="22" aria-hidden="true"><use href="#i-book"/></svg>Lexikon</button>
+ <button data-go="profil"><svg width="22" height="22" aria-hidden="true"><use href="#i-user"/></svg>Profil</button>
 </nav>
 
 <main class="app">
@@ -51,17 +51,17 @@
   <p class="note" id="scanNote" hidden>In dieser Vorschau sind Kamera und Produktsuche gesperrt. Füge die Zutatenliste ein oder fotografiere das Etikett.</p>
 
   <div id="codeBox">
-   <button class="primary" id="scanBtn" hidden><svg><use href="#i-scan"/></svg>Barcode scannen</button>
+   <button class="primary" id="scanBtn" hidden><svg width="22" height="22" aria-hidden="true"><use href="#i-scan"/></svg>Barcode scannen</button>
    <form class="field" id="codeForm" role="search">
     <input id="code" inputmode="numeric" autocomplete="off" placeholder="Barcode-Nummer" aria-label="Barcode-Nummer">
-    <button type="submit" aria-label="Produkt suchen"><svg><use href="#i-arrow"/></svg></button>
+    <button type="submit" aria-label="Produkt suchen"><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></button>
    </form>
   </div>
 
   <div class="row" id="moreRow">
-   <button class="ghost" id="pasteBtn" aria-expanded="false"><svg><use href="#i-text"/></svg>Zutaten einfügen</button>
-   <label class="ghost" id="bcPhotoWrap"><svg><use href="#i-photo"/></svg>Barcode-Foto<input type="file" id="bcPhoto" accept="image/*" aria-label="Foto mit Barcode wählen"></label>
-   <label class="ghost" id="photoWrap" hidden><svg><use href="#i-photo"/></svg>Etikett fotografieren<input type="file" id="photo" accept="image/*" capture="environment" aria-label="Foto vom Etikett wählen"></label>
+   <button class="ghost" id="pasteBtn" aria-expanded="false"><svg width="22" height="22" aria-hidden="true"><use href="#i-text"/></svg>Zutaten einfügen</button>
+   <label class="ghost" id="bcPhotoWrap"><svg width="22" height="22" aria-hidden="true"><use href="#i-photo"/></svg>Barcode-Foto<input type="file" id="bcPhoto" accept="image/*" aria-label="Foto mit Barcode wählen"></label>
+   <label class="ghost" id="photoWrap" hidden><svg width="22" height="22" aria-hidden="true"><use href="#i-photo"/></svg>Etikett fotografieren<input type="file" id="photo" accept="image/*" capture="environment" aria-label="Foto vom Etikett wählen"></label>
   </div>
 
   <div id="pasteBox" hidden>
@@ -83,7 +83,7 @@
 
  <!-- Ergebnis -->
  <section class="view" id="v-result" hidden>
-  <button class="back" id="back"><svg><use href="#i-back"/></svg>Neue Prüfung</button>
+  <button class="back" id="back"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg>Neue Prüfung</button>
   <div id="res" aria-live="polite"></div>
  </section>
 
@@ -91,7 +91,7 @@
  <section class="view" id="v-lex" hidden>
   <h1>Lexikon</h1>
   <p class="lead">Zusatzstoffe, Zutaten und Begriffe vom Etikett – kurz erklärt.</p>
-  <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="E330, Maltodextrin, MHD …" aria-label="Lexikon durchsuchen"></label>
+  <label class="search"><svg width="22" height="22" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="E330, Maltodextrin, MHD …" aria-label="Lexikon durchsuchen"></label>
   <div class="filters" id="lexF"></div>
   <p class="count" id="lexCount"></p>
   <div class="list" id="lex"></div>

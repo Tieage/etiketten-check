@@ -6,7 +6,7 @@ import {lookup,validCode,productUrl,alternatives} from './off.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const icon=id=>`<svg class="${id==='chev'?'chev':''}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const icon=id=>`<svg width="18" height="18" class="${id==='chev'?'chev':''}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 // In der Claude-Vorschau sind Kamera und Internetabfragen gesperrt.
 const IN_CLAUDE=!!window.claude;

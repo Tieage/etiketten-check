@@ -9,5 +9,5 @@
 - `window.claude` vorhanden = Claude-Vorschau: Barcode-Teil wird ausgeblendet, Foto/KI über `sample` eingeblendet. Außerhalb ist es umgekehrt.
 - Testen: `python3 -m http.server` im Repo. In der Cloud-Umgebung „etiketten-check“ sind world.openfoodfacts.org und tieage.github.io erreichbar (Produktbilder nicht); für Grenzfälle Open Food Facts in Playwright per `route()` simulieren. Kamera-Test mit `--use-file-for-fake-video-capture` und einem Barcode-Video (.y4m).
 - UI: vier Ansichten per Hash (`#` Start, `#ergebnis`, `#lexikon`, `#profil`), Steuerung über `go()`/`view()` in `js/app.js`. Einträge (Ergebnis und Lexikon) nutzen eine gemeinsame Funktion `item()` (aufklappbare Zeile). Design: mobile-first, Navigation unten (ab 900 px oben in der Kopfzeile), ruhige Listen statt Karten.
-- Bei Änderungen an gecachten Dateien die Version `V` in `sw.js` erhöhen.
+- Service Worker (`sw.js`) lädt immer zuerst frisch aus dem Netz (`cache:no-cache`), Offline-Speicher nur als Ersatz; bei Änderungen trotzdem `V` erhöhen. Nie wieder „Cache zuerst“ – das hat auf dem iPhone alte und neue Dateien gemischt.
 - Nächster Schritt: Phase 3 (Lexikon ausbauen, Quellen pro Eintrag, Alternativen), siehe README.
