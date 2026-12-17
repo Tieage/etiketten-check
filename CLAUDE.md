@@ -4,6 +4,7 @@
 - Aufbau siehe README-Tabelle. Lexikon im Array `L` in `js/lexikon.js` (Format: [typ, codes, aliase, name, funktion, status, flags, text]), Analyse in `analyze()` (`js/analyse.js`), Allergene in `AL`.
   - typ: e=Zusatzstoff, z=Zutat, k=Funktionsklasse, w=Wissen; status: ok|info|warn|ban
   - flags: v- nicht vegan, v? evtl. tierisch, k Kinder, a Asthma/Sulfit, n Niere, p PKU, s Schwangerschaft, l abführend
+- Gesundheitswirkungen in `js/wirkung.js` (Objekt `W`, Schlüssel = Eintragsname): Punkte mit Belegstufe b (belegt: Behörde hat gehandelt/warnt) oder d (wird diskutiert: Studienhinweise), dazu Quellen; `m:1` = hängt von der Menge ab (Zucker, Salz). Ohne Eintrag gilt „Kein Risiko bekannt“. Neue Aussagen nur mit Quelle; Zusammenhang ≠ Ursache klar benennen. Quellen-Links teils als EFSA-Journal-Suche, weil DOIs hier nicht prüfbar waren – vor breiter Veröffentlichung fachlich gegenlesen lassen.
 - Läuft auch als Claude-Artifact: https://claude.ai/artifact/8PVpfXaeMgrwpju62Jn7ub (Capability `sample` mit Bildern für Foto-Erkennung und KI-Erklärungen). Im Artifact sind Kamera und externe fetch-Aufrufe gesperrt.
 - Inhaltliche Regeln: sachlich, keine Panikmache, jede Aussage durch EFSA/BfR/EU-Recht gedeckt; Unsicheres als solches kennzeichnen.
 - `window.claude` vorhanden = Claude-Vorschau: Barcode-Teil wird ausgeblendet, Foto/KI über `sample` eingeblendet. Außerhalb ist es umgekehrt.

@@ -36,6 +36,7 @@ Die Texte fassen Bewertungen von EFSA, BfR, Verbraucherzentrale und EU-Recht (VO
 | `index.html` | Seitengerüst |
 | `css/app.css` | Gestaltung |
 | `js/lexikon.js` | Lexikon, Allergene, Erkennungsmuster |
+| `js/wirkung.js` | Mögliche Gesundheitswirkungen mit Belegstufe (belegt / wird diskutiert) und Quellen |
 | `js/analyse.js` | Zerlegt Zutatenlisten, gleicht mit dem Lexikon ab |
 | `js/off.js` | Open-Food-Facts-Abfrage, Barcode-Prüfziffer |
 | `js/scanner.js` | Kamera- und Foto-Barcode-Erkennung |

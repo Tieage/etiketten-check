@@ -1,5 +1,8 @@
 // Oberfläche des Etiketten-Checks: Ansichten Start, Ergebnis, Lexikon, Profil.
 import {L,STAT,AL} from './lexikon.js';
+import {W,STUFE,stufe} from './wirkung.js';
+// Belegstufe an jeden Eintrag hängen; Stoffe mit Risiko-Hinweis nicht grün anzeigen
+for(const e of L){e.h=stufe(e);if(e.h&&e.h!=='u'&&e.s==='ok')e.s='info'}
 import {analyze,alName} from './analyse.js';
 import {lookup,validCode,productUrl,alternatives} from './off.js';
 
@@ -49,11 +52,20 @@ $('#v-prof').addEventListener('change',e=>{
 const profNames=()=>[...PROF.al,...PROF.di,...PROF.si].filter(p=>prof[p[0]]).map(p=>p[1]);
 
 // ---------- Einträge ----------
+const TAG={b:'Risiko belegt',d:'Wird diskutiert'};
+function wirkung(e){
+ const w=W[e.n];
+ if(!w)return e.h==='u'?`<p class="hw-u"><span class="st st-u">${STUFE.u[0]}</span>${e.t==='e'?STUFE.u[1]:'Bei üblichen Mengen keine besonderen Gesundheitsrisiken bekannt.'}</p>`:'';
+ const src=w.q.map(([t,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)).join(' · ');
+ return `<div class="hw"><p class="hh">Mögliche Wirkung</p><ul>${w.p.map(([s,t])=>`<li><span class="st st-${s}">${STUFE[s][0]}</span>${esc(t)}</li>`).join('')}</ul><p class="src">Quellen: ${src}</p></div>`;
+}
 function item(e,{open=false,ai=false}={}){
  const code=e.c&&e.c.length?esc(e.c[0])+(e.c.length>1?'–'+esc(e.c[e.c.length-1]).slice(1):''):'';
- const loud=e.s==='warn'||e.s==='ban';
- return `<details class="item s-${e.s}"${open?' open':''}><summary><span class="sm"><i class="dot"></i><span class="nm"><b>${esc(e.n)}</b>${e.f&&e.f!==e.n?`<span>${esc(e.f)}</span>`:''}</span>${loud?`<span class="tag">${STAT[e.s][0]}</span>`:code?`<span class="cd">${code}</span>`:''}</span></summary><div class="body"><p>${esc(e.x)}</p>${code&&loud?`<p class="fn">${code}</p>`:''}${ai?'<p class="fn">KI-Erklärung von Claude – nicht redaktionell geprüft.</p>':''}</div></details>`;
+ const tag=e.s==='ban'?['ban',STAT.ban[0]]:W[e.n]?.m?['m','Auf Menge achten']:TAG[e.h]?[e.h,TAG[e.h]]:null;
+ return `<details class="item s-${e.s}"${open?' open':''}><summary><span class="sm"><i class="dot"></i><span class="nm"><b>${esc(e.n)}</b>${e.f&&e.f!==e.n?`<span>${esc(e.f)}</span>`:''}</span>${tag?`<span class="tag t-${tag[0]}">${tag[1]}</span>`:code?`<span class="cd">${code}</span>`:''}</span></summary><div class="body"><p>${esc(e.x)}</p>${wirkung(e)}${code&&tag?`<p class="fn">${code}</p>`:''}${ai?'<p class="fn">KI-Erklärung von Claude – nicht redaktionell geprüft.</p>':''}</div></details>`;
 }
+const stufenInfo=()=>`<details class="more stufen"><summary>Was bedeuten „Risiko belegt“ und „Wird diskutiert“?</summary><ul class="fine">${['b','d','u'].map(s=>`<li><span class="st st-${s}">${STUFE[s][0]}</span>${STUFE[s][1]}</li>`).join('')}<li><b>Auf Menge achten</b> – z. B. bei Zucker und Salz: Die Wirkung ist belegt, kommt aber auf die Menge an, die man insgesamt isst.</li></ul><p class="fine">Die Texte fassen Bewertungen von EFSA, BfR, WHO und EU-Recht zusammen. Sie ersetzen keine ärztliche Beratung.</p></details>`;
+const RANK=e=>e.s==='ban'?0:e.h==='b'?(W[e.n].m?2:1):e.h==='d'?3:4+STAT[e.s][1];
 const legend=()=>`<div class="legend">${['warn','info','ok'].map(s=>`<span class="s-${s}">${STAT[s][0]}</span>`).join('')}</div>`;
 
 // ---------- Ergebnis ----------
@@ -92,7 +104,7 @@ function render(){
   if(prof.vegi&&!r.vegi)msg.push('Nicht vegetarisch');
  }
  for(const id of r.hits){const e=L[id];for(const f of 'kanps')if(prof[f]&&e.g.includes(f))msg.push(`<b>${esc(e.n)}</b> – wichtig ${FL[f]}`)}
- const sorted=[...r.hits].sort((a,b)=>STAT[L[a].s][1]-STAT[L[b].s][1]);
+ const sorted=[...r.hits].sort((a,b)=>RANK(L[a])-RANK(L[b]));
  const vegan=!text?null:{yes:['Vegan','keine tierischen Zutaten erkannt'],maybe:['Vegan?','unklar: '+r.maybe.join(', ')],no:['Nicht vegan',r.why.join(', ')]}[r.vegan];
  const p=prod;
  const img=p?.image&&!IN_CLAUDE?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer" data-fallback>`:`<span class="ph">${icon('box')}</span>`;
@@ -112,7 +124,7 @@ function render(){
 
  ${p&&!text?`<h2 class="sec">Zutaten</h2><p class="none">Für dieses Produkt ist noch keine Zutatenliste hinterlegt. <button class="link" id="addText">Zutaten abtippen</button> oder bei <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts ergänzen</a>.</p>`:''}
  ${text?`<h2 class="sec">Zutaten &amp; Zusatzstoffe · ${sorted.length}</h2>${legend()}
- <div class="list">${sorted.map(i=>item(L[i],{open:L[i].s==='warn'||L[i].s==='ban'})).join('')||'<p class="none">Keine Einträge aus dem Lexikon erkannt.</p>'}</div>
+ <div class="list">${sorted.map(i=>item(L[i],{open:L[i].s==='warn'||L[i].s==='ban'})).join('')||'<p class="none">Keine Einträge aus dem Lexikon erkannt.</p>'}</div>${sorted.length?stufenInfo():''}
  ${r.unk.length?`<div class="unk">Nicht im Lexikon: ${r.unk.map(esc).join(', ')}${S?`<div class="row"><button class="ghost" id="aiBtn">Von Claude erklären lassen</button></div><p class="msgline" id="aiMsg"></p><div class="list" id="aiOut"></div>`:''}</div>`:''}`:''}
 
  <h2 class="sec">Allergene</h2>
@@ -293,10 +305,10 @@ $('#photo').addEventListener('change',async e=>{
 });
 
 // ---------- Lexikon ----------
-const LF=[['all','Alle'],['e','Zusatzstoffe'],['z','Zutaten'],['k','Funktionen'],['w','Etikett-Wissen']];
+const LF=[['all','Alle'],['b','Risiko belegt'],['d','Wird diskutiert'],['e','Zusatzstoffe'],['z','Zutaten'],['k','Funktionen'],['w','Etikett-Wissen']];
 let lf='all';
 $('#lexF').innerHTML=LF.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]==='all'}">${f[1]}</button>`).join('');
-const lexRows=()=>{const q=$('#q').value.trim().toLowerCase().replace(/\s/g,'');return L.filter(e=>(lf==='all'||e.t===lf)&&(!q||(e.n+e.f+e.c.join('')+e.a.join('')+e.x).toLowerCase().replace(/\s/g,'').includes(q)))};
+const lexRows=()=>{const q=$('#q').value.trim().toLowerCase().replace(/\s/g,'');return L.filter(e=>(lf==='all'||e.t===lf||e.h===lf)&&(!q||(e.n+e.f+e.c.join('')+e.a.join('')+e.x).toLowerCase().replace(/\s/g,'').includes(q)))};
 function lex(){
  const r=lexRows();
  $('#lexCount').textContent=r.length===1?'1 Eintrag':r.length+' Einträge';
@@ -305,7 +317,8 @@ function lex(){
 }
 $('#lexF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;lf=b.dataset.f;lex()});
 $('#q').addEventListener('input',lex);
-addEventListener('claude:export',e=>e.detail.setRows('#lex',lexRows().map(x=>({Code:x.c.join(', '),Name:x.n,Funktion:x.f,Bewertung:STAT[x.s][0],Erklärung:x.x}))));
+$('#lexCount').insertAdjacentHTML('beforebegin',stufenInfo());
+addEventListener('claude:export',e=>e.detail.setRows('#lex',lexRows().map(x=>({Code:x.c.join(', '),Name:x.n,Funktion:x.f,Bewertung:STAT[x.s][0],Belegstufe:x.h?STUFE[x.h][0]:'',Erklärung:x.x,Wirkung:(W[x.n]?.p||[]).map(p=>STUFE[p[0]][0]+': '+p[1]).join(' | ')}))));
 
 // ---------- Start ----------
 // Aufruf mit ?code=4008… öffnet direkt ein Produkt (z. B. als Lesezeichen)

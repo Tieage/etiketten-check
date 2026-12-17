@@ -221,7 +221,7 @@ export const L=[
 // Grundzutaten ohne eigene Karte (zählen nur als Zutat)
 export const PLAIN='wasser|trinkwasser|weizenmehl|roggenmehl|dinkelmehl|mehl|haferflocken|kakaomasse|kakaopulver|kakao|vollmilch|magermilch|milch|sahne|butter|eier|vollei|eigelb|honig|schweinefleisch|rindfleisch|fleisch|speck|knoblauch|zwiebeln|zwiebel|pfeffer|paprika|vanille|zimt|tomaten|rapsöl|sonnenblumenöl|olivenöl|kokosfett|haselnüsse|haselnuss|mandeln|erdnüsse|reis|mais|kartoffeln|äpfel|apfel|erdbeeren|erdbeere|himbeere|kirschen|kirsche|zitrone|orange|banane|himbeeren|hefe|rauch|essig|senf|sellerie|sesam|joghurt|käse|quark|sojabohnen|soja|rohrzucker'.split('|');
 
-export const STAT={ban:['In der EU verboten',0],warn:['Achtung',1],info:['Gut zu wissen',2],ok:['Gilt als unbedenklich',3]};
+export const STAT={ban:['In der EU verboten',0],warn:['Achtung',1],info:['Gut zu wissen',2],ok:['Kein Risiko bekannt',3]};
 
 // Aliase, längste zuerst
 export const ALIAS=[];
