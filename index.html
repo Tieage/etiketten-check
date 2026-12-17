@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Etiketten-Check</title>
-<meta name="claude:search" content="Ein Werkzeug, das Lebensmitteletiketten in einfacher Sprache erklärt. Man scannt den Barcode, gibt ihn ein, fügt die Zutatenliste ein oder lädt ein Foto des Etiketts hoch und sieht zu jedem Zusatzstoff, jeder E-Nummer und jedem Fachbegriff eine kurze Erklärung, Allergene, Nährwert-Ampel, Nutri-Score und Hinweise passend zum eigenen Profil. Dazu ein durchsuchbares Lexikon. Ähnlich wie ein Lebensmittel-Scanner oder E-Nummern-Ratgeber.">
+<meta name="claude:search" content="Eine schlanke App, die Lebensmitteletiketten in einfacher Sprache erklärt. Man scannt den Barcode, gibt die Nummer ein oder fügt die Zutatenliste ein und sieht jede Zutat und E-Nummer als aufklappbare Liste, dazu Allergene, Nährwert-Ampel, Nutri-Score, bessere Alternativen und Hinweise passend zum eigenen Profil. Mit durchsuchbarem Lexikon. Ähnlich wie ein Lebensmittel-Scanner.">
 <meta name="theme-color" content="#123f2d">
 <meta name="description" content="Zutatenlisten verstehen: Barcode scannen, Zusatzstoffe und Fachbegriffe in einfacher Sprache erklärt.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,95 +15,115 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header style="padding-top:env(safe-area-inset-top)">
- <div class="wrap top">
-  <div>
-   <h1>Etiketten-Check</h1>
-   <p>Barcode scannen, Zutatenliste einfügen oder abfotografieren – jede Zutat, jede E-Nummer und jeder Fachbegriff wird in einfacher Sprache erklärt.</p>
-  </div>
-  <div class="tabs" role="tablist">
-   <button role="tab" id="t-check" aria-selected="true">Prüfen</button>
-   <button role="tab" id="t-lex" aria-selected="false">Lexikon</button>
-  </div>
- </div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+ <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+</svg>
 
-<main class="wrap">
- <section id="v-check" class="grid">
-  <div class="panel">
-   <div class="scan" id="scanBox">
-    <button class="btn big" id="scanBtn" hidden>Barcode scannen</button>
-    <div id="codeBox">
-     <label class="h" for="code">Barcode-Nummer</label>
-     <form class="code-in" id="codeForm">
-      <input id="code" inputmode="numeric" autocomplete="off" placeholder="z. B. 4008400402222">
-      <button class="btn" type="submit">Suchen</button>
-     </form>
-     <label class="btn alt photo" id="bcPhotoWrap" style="margin-top:10px">Barcode-Foto wählen
-      <input type="file" id="bcPhoto" accept="image/*">
-     </label>
-    </div>
-    <div class="note" id="scanNote" hidden>Barcode-Scan und Produktdaten aus Open Food Facts gibt es in der App-Version. In dieser Vorschau sind Kamera und Internetabfragen gesperrt – füge die Zutatenliste ein oder fotografiere das Etikett.</div>
-    <div class="small" id="scanMsg" aria-live="polite"></div>
-    <div id="histBox" hidden><div class="gh">Zuletzt gescannt</div><div class="hist" id="hist"></div></div>
-   </div>
+<header class="bar"><div class="in">
+ <button class="brand" id="home" aria-label="Etiketten-Check, Start"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 262) rotate(-12)"><path d="M-150-110h220l90 110-90 110h-220z" fill="#c9ef72"/><circle cx="70" cy="0" r="22" fill="#123f2d"/><path d="M-112-34h130M-112 4h150M-112 42h100" stroke="#123f2d" stroke-width="22" stroke-linecap="round"/></g></svg>Etiketten-Check</button>
+</div></header>
 
-   <label class="h" for="zt">Zutatenliste</label>
-   <textarea id="zt" placeholder="z. B. Zucker, Weizenmehl, Palmfett, Emulgator: Lecithine (Soja) …"></textarea>
-   <div class="row">
-    <button class="btn" id="go">Erklären</button>
-    <label class="btn alt photo" id="photoWrap" hidden>Foto vom Etikett
-     <input type="file" id="photo" accept="image/*" capture="environment">
-    </label>
-    <button class="btn alt" id="clear">Leeren</button>
-   </div>
-   <div class="small" id="photoMsg" style="margin-top:8px"></div>
-   <div class="row small">Beispiele (ausgedacht):</div>
-   <div class="row" id="exs" style="margin-top:6px"></div>
+<nav class="nav" aria-label="Bereiche">
+ <button data-go="home"><svg><use href="#i-scan"/></svg>Prüfen</button>
+ <button data-go="lexikon"><svg><use href="#i-book"/></svg>Lexikon</button>
+ <button data-go="profil"><svg><use href="#i-user"/></svg>Profil</button>
+</nav>
 
-   <details class="prof" id="profBox">
-    <summary>Mein Profil – worauf soll ich achten?</summary>
-    <div class="gh">Allergien &amp; Unverträglichkeiten</div>
-    <div class="chips" id="pAl"></div>
-    <div class="gh">Ernährung</div>
-    <div class="chips" id="pDi"></div>
-    <div class="gh">Besondere Situationen</div>
-    <div class="chips" id="pSi"></div>
-    <div class="small">Das Profil bleibt nur auf diesem Gerät gespeichert.</div>
-   </details>
+<main class="app">
+ <!-- Start -->
+ <section class="view" id="v-home">
+  <h1>Was steckt drin?</h1>
+  <p class="lead">Barcode scannen und jede Zutat in einfacher Sprache verstehen.</p>
+  <p class="note" id="scanNote" hidden>In dieser Vorschau sind Kamera und Produktsuche gesperrt. Füge die Zutatenliste ein oder fotografiere das Etikett.</p>
+
+  <div id="codeBox">
+   <button class="primary" id="scanBtn" hidden><svg><use href="#i-scan"/></svg>Barcode scannen</button>
+   <form class="field" id="codeForm" role="search">
+    <input id="code" inputmode="numeric" autocomplete="off" placeholder="Barcode-Nummer eingeben" aria-label="Barcode-Nummer">
+    <button type="submit" aria-label="Produkt suchen"><svg><use href="#i-arrow"/></svg></button>
+   </form>
   </div>
 
+  <div class="row" id="moreRow">
+   <button class="ghost" id="pasteBtn" aria-expanded="false"><svg><use href="#i-text"/></svg>Zutaten einfügen</button>
+   <label class="ghost" id="bcPhotoWrap"><svg><use href="#i-photo"/></svg>Barcode-Foto<input type="file" id="bcPhoto" accept="image/*" aria-label="Foto mit Barcode wählen"></label>
+   <label class="ghost" id="photoWrap" hidden><svg><use href="#i-photo"/></svg>Etikett fotografieren<input type="file" id="photo" accept="image/*" capture="environment" aria-label="Foto vom Etikett wählen"></label>
+  </div>
+
+  <div id="pasteBox" hidden>
+   <textarea id="zt" aria-label="Zutatenliste" placeholder="z. B. Zucker, Weizenmehl, Palmfett, Emulgator: Lecithine (Soja) …"></textarea>
+   <div class="row"><button class="btn" id="go">Erklären</button></div>
+  </div>
+
+  <p class="msgline" id="scanMsg" aria-live="polite"></p>
+  <p class="msgline" id="photoMsg" aria-live="polite"></p>
+
+  <div id="histBox" hidden>
+   <h2 class="sec">Zuletzt geprüft</h2>
+   <ul class="list" id="hist"></ul>
+  </div>
+
+  <h2 class="sec">Beispiel ausprobieren</h2>
+  <div class="filters" id="exs"></div>
+ </section>
+
+ <!-- Ergebnis -->
+ <section class="view" id="v-result" hidden>
+  <button class="back" id="back"><svg><use href="#i-back"/></svg>Neue Prüfung</button>
   <div id="res" aria-live="polite"></div>
  </section>
 
- <section id="v-lex" hidden>
-  <div class="lexbar">
-   <input id="q" type="search" placeholder="Suchen: E330, Maltodextrin, Emulgator, MHD …" aria-label="Lexikon durchsuchen">
-  </div>
-  <div class="chips" id="lexF"></div>
-  <div class="lexgrid" id="lex"></div>
-  <div class="lexsrc">
-   <b>Worauf die Erklärungen beruhen</b>
-   <ul>
-    <li><a href="https://eur-lex.europa.eu/eli/reg/2008/1333/oj" target="_blank" rel="noopener">EU-Verordnung 1333/2008</a> über Lebensmittelzusatzstoffe (Zulassungen, Höchstmengen, Pflichthinweise)</li>
-    <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">EU-Verordnung 1169/2011</a> zur Lebensmittelinformation (Zutatenliste, Allergene, Nährwerte)</li>
-    <li>Bewertungen der <a href="https://www.efsa.europa.eu" target="_blank" rel="noopener">Europäischen Behörde für Lebensmittelsicherheit (EFSA)</a> und des <a href="https://www.bfr.bund.de" target="_blank" rel="noopener">Bundesinstituts für Risikobewertung (BfR)</a></li>
-    <li>Verbraucherinformationen der Verbraucherzentralen, z. B. <a href="https://www.lebensmittelklarheit.de" target="_blank" rel="noopener">Lebensmittelklarheit</a></li>
+ <!-- Lexikon -->
+ <section class="view" id="v-lex" hidden>
+  <h1>Lexikon</h1>
+  <p class="lead">Zusatzstoffe, Zutaten und Begriffe vom Etikett – kurz erklärt.</p>
+  <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="E330, Maltodextrin, MHD …" aria-label="Lexikon durchsuchen"></label>
+  <div class="filters" id="lexF"></div>
+  <p class="count" id="lexCount"></p>
+  <div class="list" id="lex"></div>
+  <details class="more" style="margin-top:20px">
+   <summary>Worauf die Erklärungen beruhen</summary>
+   <ul class="fine" style="padding-left:18px">
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2008/1333/oj" target="_blank" rel="noopener">EU-Verordnung 1333/2008</a> über Lebensmittelzusatzstoffe</li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">EU-Verordnung 1169/2011</a> zur Lebensmittelinformation</li>
+    <li>Bewertungen von <a href="https://www.efsa.europa.eu" target="_blank" rel="noopener">EFSA</a> und <a href="https://www.bfr.bund.de" target="_blank" rel="noopener">BfR</a></li>
+    <li>Verbraucherzentralen, z. B. <a href="https://www.lebensmittelklarheit.de" target="_blank" rel="noopener">Lebensmittelklarheit</a></li>
    </ul>
-   <p>Die Texte sind bewusst vereinfacht. Stand: Dezember 2026.</p>
-  </div>
+   <p class="fine">Bewusst vereinfacht. Stand: Dezember 2026.</p>
+  </details>
+ </section>
+
+ <!-- Profil -->
+ <section class="view" id="v-prof" hidden>
+  <h1>Mein Profil</h1>
+  <p class="lead">Wähle, worauf du achten musst. Passende Hinweise erscheinen dann ganz oben im Ergebnis.</p>
+  <h2 class="sec">Allergien &amp; Unverträglichkeiten</h2>
+  <div class="toggles" id="pAl"></div>
+  <h2 class="sec">Ernährung</h2>
+  <div class="toggles" id="pDi"></div>
+  <h2 class="sec">Besondere Situationen</h2>
+  <div class="toggles" id="pSi"></div>
+  <p class="fine" style="margin-top:20px">Dein Profil bleibt nur auf diesem Gerät gespeichert.</p>
  </section>
 </main>
 
+<footer class="foot">
+ <p>Vereinfachte Erklärungen nach EU-Recht, EFSA und BfR – kein Ersatz für ärztliche Beratung. Bei Allergien zählt die Packung. Produktdaten: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL).</p>
+</footer>
+
 <div class="cam" id="cam" hidden role="dialog" aria-label="Barcode scannen">
  <div style="position:relative;min-height:0"><video id="camVideo" playsinline muted></video><div class="frame"></div></div>
- <div class="bar"><span id="camStatus">Kamera wird gestartet …</span><button class="btn" id="camClose">Abbrechen</button></div>
+ <div class="cbar"><span id="camStatus">Kamera wird gestartet …</span><button class="btn" id="camClose">Abbrechen</button></div>
 </div>
-
-<footer class="wrap">
- <p><b>Prototyp.</b> Die Erklärungen fassen Bewertungen von EFSA, BfR und Verbraucherzentrale sowie das EU-Lebensmittelrecht (VO 1333/2008, VO 1169/2011) vereinfacht zusammen. Sie ersetzen keine ärztliche oder Ernährungsberatung. Bei Allergien zählt immer die Packung.</p>
- <p>Produktdaten: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, freie Datenbank unter der Open Database License (ODbL). Nährwert-Ampel nach den Schwellenwerten der britischen Food Standards Agency. Barcode-Erkennung: zxing-cpp / zxing-wasm.</p>
-</footer>
 
 <script type="module" src="js/app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

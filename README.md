@@ -11,6 +11,8 @@ Erklärt Zutatenlisten von Lebensmitteln in einfacher Sprache: Zusatzstoffe, E-N
 - Direktaufruf mit `?code=4006381333931`
 - Bessere Alternativen: gleiche Kategorie, besserer Nutri-Score, in Deutschland verkauft (Open-Food-Facts-Suche)
 
+- Schlanke App-Oberfläche: Start, Ergebnis, Lexikon und Profil als eigene Ansichten mit Navigation unten
+
 Online: https://tieage.github.io/etiketten-check/
 
 Aus Phase 1:
