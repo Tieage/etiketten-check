@@ -2,11 +2,11 @@
 :root{color-scheme:light dark;
 --bg:#ffffff;--soft:#f4f7f5;--ink:#13201a;--mut:#5f6f67;
 --line:#e3e9e5;--brand:#123f2d;--brandink:#ffffff;--lime:#c9ef72;
---ok:#23824f;--info:#a06a00;--warn:#c4401c;--ban:#8c1515;
+--c0:#c9d2cd;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--ok:#23824f;--info:#a06a00;--warn:#c4401c;--ban:#8c1515;
 --r:14px;--navh:64px}
 :root{--alertbg:#fdeee9}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1713;--soft:#16211b;--ink:#e9f0ec;--mut:#97aaa0;--line:#24342b;--ok:#62c891;--info:#efb648;--warn:#ff7b55;--ban:#ff6b6b;--alertbg:#3a1d15}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1713;--soft:#16211b;--ink:#e9f0ec;--mut:#97aaa0;--line:#24342b;--ok:#62c891;--info:#efb648;--warn:#ff7b55;--ban:#ff6b6b;--alertbg:#3a1d15}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1713;--c0:#3b4a42;--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--soft:#16211b;--ink:#e9f0ec;--mut:#97aaa0;--line:#24342b;--ok:#62c891;--info:#efb648;--warn:#ff7b55;--ban:#ff6b6b;--alertbg:#3a1d15}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1713;--c0:#3b4a42;--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--soft:#16211b;--ink:#e9f0ec;--mut:#97aaa0;--line:#24342b;--ok:#62c891;--info:#efb648;--warn:#ff7b55;--ban:#ff6b6b;--alertbg:#3a1d15}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -190,3 +190,31 @@ details.more>summary::-webkit-details-marker{display:none}
 .hw-u{margin-top:10px!important;font-size:14px;color:var(--mut)}
 .stufen{margin:12px 0 4px}.stufen ul{list-style:none;padding:0;display:grid;gap:8px}
 #v-lex .stufen{margin:0 0 8px}
+/* Überblick */
+.glance{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r)}
+.glance .gh{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--mut)}
+.glance ul{list-style:none;margin:0;padding:0}
+.gcount{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px 14px}
+.gcount li{display:flex;align-items:center;gap:8px;line-height:1.25}
+.gcount li b{min-width:30px;height:30px;padding:0 6px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:var(--bg);font-size:16px;font-variant-numeric:tabular-nums}
+.gcount li span{font-size:14.5px;font-weight:600}
+.glance .g-d b{background:none;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+/* Zusammensetzung */
+.comp .cbar{display:flex;gap:2px;height:28px;border-radius:8px;overflow:hidden;background:var(--bg)}
+.comp .cbar i{flex-basis:0;min-width:2px;transition:opacity .15s}
+.comp .c0{background:var(--c0)}.comp .c1{background:var(--c1)}.comp .c2{background:var(--c2)}.comp .c3{background:var(--c3)}.comp .c4{background:var(--c4)}.comp .c5{background:var(--c5)}
+.comp .clist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.comp .clist li{display:flex;align-items:center;gap:8px;min-height:34px;font-size:15px;cursor:pointer;border-radius:8px;transition:opacity .15s}
+.comp .clist li i{width:12px;height:12px;border-radius:4px;flex:none}
+.comp .clist li span{flex:1}
+.comp .clist li b{font-variant-numeric:tabular-nums;font-weight:700}
+.comp[data-sel]:not([data-sel=""]) [data-k]:not(.on){opacity:.3}
+@media(max-width:360px){.comp .clist{grid-template-columns:1fr}}
+.glance .gh2{margin:16px 0 8px;font-size:13px;font-weight:700;color:var(--mut);padding-top:14px;border-top:1px solid var(--line)}
+.gall{display:flex;flex-wrap:wrap;gap:6px}
+.gall li>*{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 11px;border-radius:999px;background:var(--soft);border:1px solid transparent;font-size:14.5px;color:var(--ink);text-align:start}
+.gall li i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.gall li.k-b>*,.gall li.k-ban>*{border-color:var(--c)}
+.gall li small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--mut)}
+.gall button{cursor:pointer}
+.gall li.k-d i{background:none;box-shadow:inset 0 0 0 2px var(--c)}

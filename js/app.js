@@ -1,5 +1,5 @@
 // Oberfläche des Etiketten-Checks: Ansichten Start, Ergebnis, Lexikon, Profil.
-import {L,STAT,AL} from './lexikon.js';
+import {L,STAT,AL,prepAl} from './lexikon.js';
 import {W,STUFE,stufe} from './wirkung.js';
 // Belegstufe an jeden Eintrag hängen; Stoffe mit Risiko-Hinweis nicht grün anzeigen
 for(const e of L){e.h=stufe(e);if(e.h&&e.h!=='u'&&e.s==='ok')e.s='info'}
@@ -62,7 +62,7 @@ function wirkung(e){
 function item(e,{open=false,ai=false}={}){
  const code=e.c&&e.c.length?esc(e.c[0])+(e.c.length>1?'–'+esc(e.c[e.c.length-1]).slice(1):''):'';
  const tag=e.s==='ban'?['ban',STAT.ban[0]]:W[e.n]?.m?['m','Auf Menge achten']:TAG[e.h]?[e.h,TAG[e.h]]:null;
- return `<details class="item s-${e.s}"${open?' open':''}><summary><span class="sm"><i class="dot"></i><span class="nm"><b>${esc(e.n)}</b>${e.f&&e.f!==e.n?`<span>${esc(e.f)}</span>`:''}</span>${tag?`<span class="tag t-${tag[0]}">${tag[1]}</span>`:code?`<span class="cd">${code}</span>`:''}</span></summary><div class="body"><p>${esc(e.x)}</p>${wirkung(e)}${code&&tag?`<p class="fn">${code}</p>`:''}${ai?'<p class="fn">KI-Erklärung von Claude – nicht redaktionell geprüft.</p>':''}</div></details>`;
+ return `<details class="item s-${e.s}" data-id="${e.i}"${open?' open':''}><summary><span class="sm"><i class="dot"></i><span class="nm"><b>${esc(e.n)}</b>${e.f&&e.f!==e.n?`<span>${esc(e.f)}</span>`:''}</span>${tag?`<span class="tag t-${tag[0]}">${tag[1]}</span>`:code?`<span class="cd">${code}</span>`:''}</span></summary><div class="body"><p>${esc(e.x)}</p>${wirkung(e)}${code&&tag?`<p class="fn">${code}</p>`:''}${ai?'<p class="fn">KI-Erklärung von Claude – nicht redaktionell geprüft.</p>':''}</div></details>`;
 }
 const stufenInfo=()=>`<details class="more stufen"><summary>Was bedeuten „Risiko belegt“ und „Wird diskutiert“?</summary><ul class="fine">${['b','d','u'].map(s=>`<li><span class="st st-${s}">${STUFE[s][0]}</span>${STUFE[s][1]}</li>`).join('')}<li><b>Auf Menge achten</b> – z. B. bei Zucker und Salz: Die Wirkung ist belegt, kommt aber auf die Menge an, die man insgesamt isst.</li></ul><p class="fine">Die Texte fassen Bewertungen von EFSA, BfR, WHO und EU-Recht zusammen. Sie ersetzen keine ärztliche Beratung.</p></details>`;
 const RANK=e=>e.s==='ban'?0:e.h==='b'?(W[e.n].m?2:1):e.h==='d'?3:4+STAT[e.s][1];
@@ -86,6 +86,41 @@ function nutrition(p){
   return `<div class="r ${lv?'lv-'+lv:''}"><span>${lab}</span><span>${th?`<span class="bar" title="${lv}"><i style="width:${w.toFixed(0)}%"></i></span>`:''}</span><span class="v">${fmt(v)} ${u}</span></div>`;
  }).join('');
  return rows?`<h2 class="sec">Nährwerte pro ${p.drink?'100 ml':'100 g'}</h2><div class="nut">${rows}</div><p class="fine">Farbe: niedrig, mittel oder hoch nach den Schwellen der britischen Food Standards Agency.</p>`:'';
+}
+
+// Zusammensetzung pro 100 g als geteilter Balken; Farbe gehört fest zum Nährstoff
+const COMP={fat:['Fett',1],sugar:['Zucker',2],kh:['Kohlenhydrate',3],protein:['Eiweiß',4],fiber:['Ballaststoffe',5],rest:['Wasser & Sonstiges',0]};
+function composition(p){
+ const n=p.nutr;if(n.fat==null||n.carbs==null||n.protein==null)return '';
+ const sug=n.sugar!=null&&n.sugar<=n.carbs;
+ let parts=[['fat',n.fat],...(sug?[['sugar',n.sugar],['kh',n.carbs-n.sugar]]:[['kh',n.carbs]]),['protein',n.protein],['fiber',n.fiber||0]];
+ const sum=parts.reduce((a,x)=>a+x[1],0)+(n.salt||0);
+ if(sum>100)parts=parts.map(([k,v])=>[k,v*100/sum]);
+ parts=parts.filter(x=>x[1]>0);
+ const rest=Math.max(0,100-Math.max(sum,0));if(rest>=0.5)parts.push(['rest',rest]);
+ const name=k=>k==='kh'&&sug?'Übrige Kohlenhydrate':COMP[k][0];
+ const u=p.drink?'100 ml':'100 g';
+ return `<h2 class="sec">Was steckt in ${u}?</h2><div class="comp" id="comp">
+ <div class="cbar" role="img" aria-label="${esc(parts.map(([k,v])=>name(k)+' '+fmt(v)+' g').join(', '))}">${parts.map(([k,v])=>`<i data-k="${k}" class="c${COMP[k][1]}" style="flex-grow:${v.toFixed(2)}" title="${esc(name(k))}: ${fmt(v)} g"></i>`).join('')}</div>
+ <ul class="clist">${parts.map(([k,v])=>`<li data-k="${k}"><i class="c${COMP[k][1]}"></i><span>${esc(name(k))}</span><b>${fmt(v)} g</b></li>`).join('')}</ul></div>
+ <p class="fine">Gramm pro ${u}. Salz steckt in „Wasser &amp; Sonstiges“${n.salt!=null?` (${fmt(n.salt)} g)`:''}. Zucker zählt zu den Kohlenhydraten.</p>`;
+}
+// Überblick: alle Zutaten in Reihenfolge der Packung, gefärbt nach Belegstufe
+const CAT=e=>!e?'u':e.s==='ban'?'ban':W[e.n]?.m?'m':e.h==='b'?'b':e.h==='d'?'d':'u';
+const CLAB={ban:['In der EU verboten','ban'],b:['Risiko belegt','warn'],m:['Auf Menge achten','info'],d:['Wird diskutiert','info'],u:['Ohne bekanntes Risiko','ok']};
+const nice=t=>t.replace(/\b[A-ZÄÖÜ]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase()).replace(/(\d)\s?%/g,'$1 %');
+function glance(r){
+ if(!r.all.length)return '';
+ const c={ban:0,b:0,m:0,d:0,u:0};
+ const chips=r.all.map(([lab,id])=>{
+  const e=id!=null?L[id]:null,k=CAT(e);c[k]++;
+  if(e&&/^e\s?\d{3}/i.test(lab))lab=`${e.n} (${lab.toUpperCase()})`;
+  const al=AL.some(a=>a[2].test(prepAl(lab.toLowerCase())));
+  return `<li class="s-${CLAB[k][1]} k-${k}${al?' al':''}">${e?`<button data-open="${id}">`:'<span>'}<i></i>${esc(nice(lab))}${al?'<small>Allergen</small>':''}${e?'</button>':'</span>'}</li>`;
+ }).join('');
+ const rows=Object.keys(CLAB).filter(k=>c[k]).map(k=>`<li class="s-${CLAB[k][1]} g-${k}"><b>${c[k]}</b><span>${CLAB[k][0]}</span></li>`).join('');
+ return `<div class="glance"><p class="gh">Auf einen Blick · ${r.all.length} Zutaten</p><ul class="gcount">${rows}</ul>
+ <p class="gh2">Alle Zutaten – die erste ist am meisten enthalten</p><ul class="gall">${chips}</ul></div>`;
 }
 
 function render(){
@@ -119,8 +154,10 @@ function render(){
  R.innerHTML=`
  <div class="phead">${p?img:''}<div><h1>${esc(p?(p.name||'Unbenanntes Produkt'):'Deine Zutatenliste')}</h1><div class="meta">${p?esc([p.brand,p.quantity].filter(Boolean).join(' · ')||p.code):`${r.n} Zutaten`}</div></div></div>
  ${msg.length?`<div class="alert"><b class="h">Für dich wichtig</b><ul>${msg.map(m=>`<li>${m}</li>`).join('')}</ul></div>`:''}
+ ${text?glance(r):''}
  <p class="profsum">${ps.length?`Geprüft für: ${esc(ps.join(', '))} · `:''}<button class="link" data-go2="profil">${ps.length?'Profil ändern':'Profil anlegen für persönliche Hinweise'}</button></p>
  <div class="facts">${facts.slice(0,3).join('')}</div>
+ ${p?composition(p):''}
 
  ${p&&!text?`<h2 class="sec">Zutaten</h2><p class="none">Für dieses Produkt ist noch keine Zutatenliste hinterlegt. <button class="link" id="addText">Zutaten abtippen</button> oder bei <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts ergänzen</a>.</p>`:''}
  ${text?`<h2 class="sec">Zutaten &amp; Zusatzstoffe · ${sorted.length}</h2>${legend()}
@@ -138,6 +175,11 @@ function render(){
  ${r.cls.length?`<details class="more"><summary>Was bedeuten ${esc(r.cls.map(i=>L[i].n).join(', '))}?</summary><div class="list">${r.cls.map(i=>item(L[i])).join('')}</div></details>`:''}
  ${p?`<p class="fine" style="margin-top:18px">Daten: <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts</a> · Barcode ${esc(p.code)} · von Freiwilligen gepflegt, bitte mit der Packung vergleichen.</p>`:''}`;
 }
+
+// Zutat im Überblick antippen: Eintrag in der Liste öffnen und hinscrollen
+$('#res').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const d=$(`#res .list .item[data-id="${b.dataset.open}"]`);if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})});
+// Zusammensetzung: Antippen hebt einen Teil hervor
+$('#res').addEventListener('click',e=>{const t=e.target.closest('#comp [data-k]');if(!t)return;const c=$('#comp');c.dataset.sel=c.dataset.sel===t.dataset.k?'':t.dataset.k;c.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k===c.dataset.sel))});
 
 // Fehlendes Produktbild durch Platzhalter ersetzen
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.hasAttribute('data-fallback')){const s=document.createElement('span');s.className='ph';s.innerHTML=icon('box');i.replaceWith(s)}},true);
