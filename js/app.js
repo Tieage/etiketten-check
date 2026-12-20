@@ -119,7 +119,7 @@ function glance(r){
   return `<li class="s-${CLAB[k][1]} k-${k}${al?' al':''}">${e?`<button data-open="${id}">`:'<span>'}<i></i>${esc(nice(lab))}${al?'<small>Allergen</small>':''}${e?'</button>':'</span>'}</li>`;
  }).join('');
  const rows=Object.keys(CLAB).filter(k=>c[k]).map(k=>`<li class="s-${CLAB[k][1]} g-${k}"><b>${c[k]}</b><span>${CLAB[k][0]}</span></li>`).join('');
- return `<div class="glance"><p class="gh">Auf einen Blick · ${r.all.length} Zutaten</p><ul class="gcount">${rows}</ul>
+ return `<div class="glance"><p class="gh">Auf einen Blick<span>${r.all.length} Zutaten</span></p><ul class="gcount">${rows}</ul>
  <p class="gh2">Alle Zutaten – die erste ist am meisten enthalten</p><ul class="gall">${chips}</ul></div>`;
 }
 
