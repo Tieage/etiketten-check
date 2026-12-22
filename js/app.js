@@ -108,6 +108,34 @@ function composition(p){
  <ul class="clist">${parts.map(([k,v])=>`<li data-k="${k}"><i class="c${COMP[k][1]}"></i><span>${esc(name(k))}</span><b>${fmt(v)} g</b></li>`).join('')}</ul></div>
  <p class="fine">Gramm pro ${u}. Salz steckt in „Wasser &amp; Sonstiges“${n.salt!=null?` (${fmt(n.salt)} g)`:''}. Zucker zählt zu den Kohlenhydraten.</p>`;
 }
+
+// Energieverteilung und Kennzahlen für Fachpublikum
+// Atwater-Faktoren nach LMIV Anhang XIV: Fett 9, Kohlenhydrate 4, Eiweiß 4, Ballaststoffe 2 kcal/g
+const pct=v=>v.toLocaleString('de-DE',{maximumFractionDigits:v<10?1:0})+' %';
+function metrics(p){
+ const n=p.nutr;if(n.fat==null||n.carbs==null||n.protein==null)return '';
+ const sug=n.sugar!=null&&n.sugar<=n.carbs?n.sugar:null;
+ const e={fat:n.fat*9,sugar:(sug||0)*4,kh:(n.carbs-(sug||0))*4,protein:n.protein*4,fiber:(n.fiber||0)*2};
+ const tot=Object.values(e).reduce((a,b)=>a+b,0);if(tot<5)return '';
+ const kcal=n.kcal??tot,u=p.drink?'100 ml':'100 g';
+ const parts=Object.entries(e).filter(x=>x[1]>0);
+ const name=k=>k==='kh'&&sug!=null?'Übrige Kohlenhydrate':COMP[k][0];
+ const lv=(v,lo,hi)=>v==null?'':v<=lo?'lv-niedrig':v>hi?'lv-hoch':'lv-mittel';
+ const rows=[
+  ['Energiedichte',fmt(kcal/100)+(p.drink?' kcal/ml':' kcal/g'),p.drink?'Skala nach Rolls gilt nur für feste Lebensmittel':'niedrig < 1,5 · hoch > 4 (Rolls)',p.drink?'':lv(kcal/100,1.5,4)],
+  sug!=null&&['Zucker',pct(e.sugar/tot*100)+' der Energie','WHO: freie Zucker < 10 % En, besser < 5 %',lv(e.sugar/tot*100,5,10)],
+  n.sat!=null&&['Gesättigte Fettsäuren',pct(n.sat*9/tot*100)+' der Energie','WHO, DGE: < 10 % En',lv(n.sat*9/tot*100,7,10)],
+  ['Eiweiß',fmt(n.protein/kcal*100)+' g/100 kcal · '+pct(e.protein/tot*100)+' En','',''],
+  n.fiber!=null&&['Ballaststoffdichte',fmt(n.fiber/kcal*1000)+' g/1000 kcal','Referenz ≥ 14 g/1000 kcal (IOM)',n.fiber/kcal*1000>=14?'lv-niedrig':n.fiber/kcal*1000>=7?'lv-mittel':'lv-hoch'],
+  n.salt!=null&&['Natrium',fmt(n.salt*400)+' mg/'+u,'Salz = Natrium × 2,5 · WHO: < 2 g Na/Tag',''],
+ ].filter(Boolean);
+ const off=n.kcal!=null&&Math.abs(n.kcal-tot)/n.kcal>.15;
+ return `<h2 class="sec">Energieverteilung</h2><div class="comp energy">
+ <div class="cbar" role="img" aria-label="${esc(parts.map(([k,v])=>name(k)+' '+pct(v/tot*100)).join(', '))}">${parts.map(([k,v])=>`<i class="c${COMP[k][1]}" style="flex-grow:${v.toFixed(2)}" title="${esc(name(k))}: ${pct(v/tot*100)}"></i>`).join('')}</div>
+ <ul class="clist">${parts.map(([k,v])=>`<li><i class="c${COMP[k][1]}"></i><span>${esc(name(k))}</span><b>${pct(v/tot*100)}</b></li>`).join('')}</ul>
+ <table class="kz"><tbody>${rows.map(r=>`<tr class="${r[3]}"><th>${r[0]}</th><td><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <p class="fine">Anteile berechnet mit Atwater-Faktoren nach LMIV (Fett 9, Kohlenhydrate und Eiweiß 4, Ballaststoffe 2 kcal/g)${off?`; weicht um mehr als 15 % von den deklarierten ${fmt(n.kcal)} kcal ab, etwa durch Polyole, Alkohol oder Rundung`:''}. Der Zuckerwert umfasst alle Mono- und Disaccharide, nicht nur freie Zucker. Referenzwerte gelten für die Gesamtkost, nicht für ein einzelnes Lebensmittel.</p>`;
+}
 // Überblick: alle Zutaten in Reihenfolge der Packung, gefärbt nach Belegstufe
 const CAT=e=>!e?'u':e.s==='ban'?'ban':W[e.n]?.m?'m':e.h==='b'?'b':e.h==='d'?'d':'u';
 const CLAB={ban:['In der EU verboten','ban'],b:['Risiko belegt','warn'],m:['Auf Menge achten','info'],d:['Wird diskutiert','info'],u:['Ohne bekanntes Risiko','ok']};
@@ -240,7 +268,7 @@ function render(){
  ${text?glance(r):''}
  <p class="profsum">${ps.length?`Geprüft für: ${esc(ps.join(', '))} · `:''}<button class="link" data-go2="profil">${ps.length?'Profil ändern':'Profil anlegen für persönliche Hinweise'}</button></p>
  <div class="facts">${facts.slice(0,3).join('')}</div>
- ${p?composition(p)+sugarViz(p)+saltViz(p):''}
+ ${p?composition(p)+metrics(p)+sugarViz(p)+saltViz(p):''}
 
  ${p&&!text?`<h2 class="sec">Zutaten</h2><p class="none">Für dieses Produkt ist noch keine Zutatenliste hinterlegt. <button class="link" id="addText">Zutaten abtippen</button> oder bei <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts ergänzen</a>.</p>`:''}
  ${text?`<h2 class="sec">Zutaten &amp; Zusatzstoffe · ${sorted.length}</h2>${legend()}
@@ -407,7 +435,7 @@ async function explainUnknown(b){
  const m=$('#aiMsg');m.innerHTML='<span class="spin"></span>Claude denkt nach …';
  try{
   const list=last.unk.slice(0,15);
-  const out=await S.json(`Du erklärst Zutaten von deutschen Lebensmitteletiketten für Laien. Erkläre jede der folgenden Angaben in 1–2 kurzen, sachlichen Sätzen in einfacher Sprache, Stand EU-Recht und Bewertungen von EFSA/BfR. Keine Panikmache. Wenn du dir unsicher bist oder es kein Lebensmittelbegriff ist, sag das ehrlich.\n\nAngaben:\n${list.map(x=>'- '+x).join('\n')}\n\nAntworte nur mit einem JSON-Array, ein Objekt pro Angabe: [{"name":"…","funktion":"z. B. Zutat, Verdickungsmittel","erklaerung":"…","status":"ok|info|warn"}]`);
+  const out=await S.json(`Du erklärst Zutaten von deutschen Lebensmitteletiketten für ein Fachpublikum mit Vorwissen in Ernährungswissenschaft. Erkläre jede der folgenden Angaben in 1–2 präzisen, sachlichen Sätzen mit Fachbegriffen (chemische Natur, technologische Funktion, ggf. ADI und Bewertung), Stand EU-Recht und Bewertungen von EFSA/BfR. Keine Panikmache. Wenn du dir unsicher bist oder es kein Lebensmittelbegriff ist, sag das ehrlich.\n\nAngaben:\n${list.map(x=>'- '+x).join('\n')}\n\nAntworte nur mit einem JSON-Array, ein Objekt pro Angabe: [{"name":"…","funktion":"z. B. Zutat, Verdickungsmittel","erklaerung":"…","status":"ok|info|warn"}]`);
   const arr=Array.isArray(out)?out:[];
   $('#aiOut').innerHTML=arr.map(o=>item({n:String(o.name||''),f:String(o.funktion||''),x:String(o.erklaerung||''),s:['ok','info','warn'].includes(o.status)?o.status:'info',c:[]},{ai:true,open:true})).join('');
   m.textContent='';b.hidden=true;

@@ -348,3 +348,12 @@ details.more>summary::-webkit-details-marker{display:none}
 .qmedal span{font-size:14px;color:var(--mut);font-weight:600}
 .qnew{display:inline-block;background:var(--lime);color:#16241c;font-weight:800;border-radius:999px;padding:4px 14px;margin:0 0 14px;animation:pop .5s .3s both}
 @media(prefers-reduced-motion:reduce){.spoon,.spoon .salt,.qart g,.qart .qm,.qopts button.ok,.qopts button.no,.qfb,.qcubes i,.qin,.qmedal,.qnew{animation:none}.smeter i{transition:none}}
+
+/* Kennzahlen (Fachansicht) */
+.energy .cbar{height:22px}
+.kz{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.kz th{text-align:left;font-weight:600;padding:9px 10px 9px 0;vertical-align:top;width:42%;border-top:1px solid var(--line)}
+.kz td{padding:9px 0;border-top:1px solid var(--line)}
+.kz td b{display:block;font-variant-numeric:tabular-nums}
+.kz small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.kz tr.lv-niedrig td b{color:var(--ok)}.kz tr.lv-mittel td b{color:var(--info)}.kz tr.lv-hoch td b{color:var(--warn)}

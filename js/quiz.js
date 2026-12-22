@@ -29,6 +29,12 @@ const TF=[
  ['Vollständig gehärtete Fette enthalten viele Transfette.',false,'Transfette entstehen vor allem bei teilweise gehärteten Fetten. Die EU begrenzt sie seit 2021.'],
  ['Glukose-Fruktose-Sirup ist eine Form von Zucker.',true,'Ja – genau wie Dextrose, Invertzucker oder Fruchtsaftkonzentrat. Hersteller verteilen Zucker gern auf mehrere Namen.'],
  ['Nach dem Mindesthaltbarkeitsdatum (MHD) muss man ein Lebensmittel wegwerfen.',false,'Viele Lebensmittel sind danach noch gut: anschauen, riechen, probieren. Anders beim Verbrauchsdatum („zu verbrauchen bis“), etwa bei Hackfleisch.'],
+ ['Auf EU-Etiketten sind Ballaststoffe in den „Kohlenhydraten“ enthalten.',false,'Die LMIV zählt nur verwertbare Kohlenhydrate; Ballaststoffe werden getrennt angegeben und mit 2 kcal/g berechnet.'],
+ ['Polyole werden in der EU mit 2,4 kcal/g berechnet, Erythrit mit 0 kcal/g.',true,'So legt es Anhang XIV der LMIV fest.'],
+ ['Die EFSA hat 2022 eine tolerierbare Höchstmenge für zugesetzten Zucker festgelegt.',false,'Sie konnte keine sichere Obergrenze ableiten und empfiehlt, die Aufnahme so gering wie möglich zu halten.'],
+ ['Die IARC hat Aspartam 2023 als „möglicherweise krebserregend“ (Gruppe 2B) eingestuft.',true,'Die JECFA hat den ADI von 40 mg/kg Körpergewicht zugleich bestätigt – Gefahr (Hazard) und Risiko sind verschiedene Bewertungen.'],
+ ['Salz auf der Nährwerttabelle = Natrium × 2,5.',true,'So rechnet die LMIV. 1 g Salz entspricht also 400 mg Natrium.'],
+ ['NOVA-Gruppe 4 bedeutet: Das Produkt enthält Zucker.',false,'NOVA ordnet nach dem Verarbeitungsgrad. Gruppe 4 sind industrielle Formulierungen, oft mit Zutaten, die in der Küche nicht vorkommen, etwa Emulgatoren, Aromen oder modifizierte Stärke.'],
  ['Aspartam ist für Menschen mit Phenylketonurie (PKU) gefährlich.',true,'Deshalb muss auf der Packung stehen: „enthält eine Phenylalaninquelle“.'],
 ];
 
@@ -72,7 +78,7 @@ export function initQuiz(root,store){
  let qs=[],i=0,score=0,streak=0,best=store.get('ec-quiz',0),locked=false;
  const start=()=>{
   root.innerHTML=`<div class="qstart"><div class="qhero"><svg viewBox="0 0 120 120" aria-hidden="true" class="qart"><g class="c1"><rect x="14" y="58" width="30" height="30" rx="6"/></g><g class="c2"><rect x="46" y="40" width="30" height="30" rx="6"/></g><g class="c3"><rect x="78" y="62" width="30" height="30" rx="6"/></g><text x="61" y="62" text-anchor="middle" class="qm">?</text></svg>
-   <h1>Etiketten-Quiz</h1><p class="lead">10 Fragen rund um Zucker, E-Nummern und die Tricks auf der Packung.</p>
+   <h1>Etiketten-Quiz</h1><p class="lead">10 Fragen zu Zusatzstoffen, Kennzeichnungsrecht und Nährwerten.</p>
    <button class="primary" id="qGo">Quiz starten</button>
    ${best?`<p class="qbest">Dein Rekord: <b>${best} von 10</b></p>`:''}</div></div>`;
  };

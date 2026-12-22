@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Etiketten-Check</title>
-<meta name="claude:search" content="Eine schlanke App, die Lebensmitteletiketten in einfacher Sprache erklärt. Man scannt den Barcode, gibt die Nummer ein oder fügt die Zutatenliste ein und sieht jede Zutat und E-Nummer als aufklappbare Liste, dazu Allergene, Nährwert-Ampel, Nutri-Score, bessere Alternativen und Hinweise passend zum eigenen Profil. Mit durchsuchbarem Lexikon. Ähnlich wie ein Lebensmittel-Scanner.">
+<meta name="claude:search" content="Eine schlanke App, die Lebensmitteletiketten fachlich einordnet. Man scannt den Barcode, gibt die Nummer ein oder fügt die Zutatenliste ein und sieht jede Zutat und E-Nummer als aufklappbare Liste, dazu Allergene, Nährwert-Ampel, Nutri-Score, bessere Alternativen und Hinweise passend zum eigenen Profil. Mit durchsuchbarem Lexikon. Ähnlich wie ein Lebensmittel-Scanner.">
 <meta name="theme-color" content="#134a30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Etiketten">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Zutatenlisten verstehen: Barcode scannen, Zusatzstoffe und Fachbegriffe in einfacher Sprache erklärt.">
+<meta name="description" content="Zutatenlisten verstehen: Barcode scannen, Zusatzstoffe mit Evidenzstufe und Quellen, Nährwerte als Energieverteilung.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -51,7 +51,7 @@
   <div class="hero">
   <svg class="deco" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 262) rotate(-12)"><path d="M-150-110h220l90 110-90 110h-220z" fill="currentColor"/><circle cx="70" cy="0" r="22" fill="var(--hero)"/><path d="M-112-34h130M-112 4h150M-112 42h100" stroke="var(--hero)" stroke-width="22" stroke-linecap="round"/></g></svg>
   <h1>Was steckt <em>drin?</em></h1>
-  <p class="lead">Barcode scannen und jede Zutat in einfacher Sprache verstehen.</p>
+  <p class="lead">Barcode scannen: Zusatzstoffe mit Evidenzstufe und Primärquellen, Nährwerte als Energieverteilung.</p>
   <p class="note" id="scanNote" hidden>In dieser Vorschau sind Kamera und Produktsuche gesperrt. Füge die Zutatenliste ein oder fotografiere das Etikett.</p>
 
   <div id="codeBox">
@@ -95,7 +95,7 @@
  <!-- Lexikon -->
  <section class="view" id="v-lex" hidden>
   <h1>Lexikon</h1>
-  <p class="lead">Zusatzstoffe, Zutaten und Begriffe vom Etikett – kurz erklärt.</p>
+  <p class="lead">Zusatzstoffe, Zutaten und Begriffe – Funktion, Rechtsstatus und Evidenzlage.</p>
   <label class="search"><svg width="22" height="22" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="E330, Maltodextrin, MHD …" aria-label="Lexikon durchsuchen"></label>
   <div class="filters" id="lexF"></div>
   <p class="count" id="lexCount"></p>
@@ -108,7 +108,7 @@
     <li>Bewertungen von <a href="https://www.efsa.europa.eu" target="_blank" rel="noopener">EFSA</a> und <a href="https://www.bfr.bund.de" target="_blank" rel="noopener">BfR</a></li>
     <li>Verbraucherzentralen, z. B. <a href="https://www.lebensmittelklarheit.de" target="_blank" rel="noopener">Lebensmittelklarheit</a></li>
    </ul>
-   <p class="fine">Bewusst vereinfacht. Stand: Dezember 2026.</p>
+   <p class="fine">Stand: Dezember 2026.</p>
   </details>
  </section>
 
@@ -130,7 +130,7 @@
 </main>
 
 <footer class="foot">
- <p>Vereinfachte Erklärungen nach EU-Recht, EFSA und BfR – kein Ersatz für ärztliche Beratung. Bei Allergien zählt die Packung. Produktdaten: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL).</p>
+ <p>Einordnung nach EU-Recht, EFSA und BfR – kein Ersatz für ärztliche Beratung. Bei Allergien zählt die Packung. Produktdaten: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL).</p>
 </footer>
 
 <div class="cam" id="cam" hidden role="dialog" aria-label="Barcode scannen">

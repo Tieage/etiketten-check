@@ -1,6 +1,6 @@
 # Projektkontext für Claude
 
-- Sprache des Projekts und der UI: Deutsch, einfache Sprache.
+- Sprache des Projekts und der UI: Deutsch. Zielgruppe: Leute mit Vorwissen in Ernährungswissenschaft – Fachbegriffe, präzise Kennzahlen (% Energie, Dichten, ADI) und klare Evidenzstufen statt Vereinfachungen; trotzdem knapp und gut lesbar.
 - Aufbau siehe README-Tabelle. Lexikon im Array `L` in `js/lexikon.js` (Format: [typ, codes, aliase, name, funktion, status, flags, text]), Analyse in `analyze()` (`js/analyse.js`), Allergene in `AL`.
   - typ: e=Zusatzstoff, z=Zutat, k=Funktionsklasse, w=Wissen; status: ok|info|warn|ban
   - flags: v- nicht vegan, v? evtl. tierisch, k Kinder, a Asthma/Sulfit, n Niere, p PKU, s Schwangerschaft, l abführend

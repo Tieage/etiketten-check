@@ -7,9 +7,9 @@
 // Quelle: [Bezeichnung, URL] oder [Bezeichnung] ohne Link.
 
 export const STUFE={
- b:['Belegt','Behörden haben gehandelt oder warnen, die Wirkung ist beim Menschen gesichert.'],
- d:['Wird diskutiert','Es gibt Hinweise aus Studien, aber noch kein klares Urteil der Behörden.'],
- u:['Kein Risiko bekannt','In der EU zugelassen; bei üblichen Mengen sehen die Behörden keine Bedenken.'],
+ b:['Belegt','Regulatorisch umgesetzt (Verbot, Höchstmenge, Warnhinweis) oder durch EFSA/IARC/WHO bewertet; Wirkung beim Menschen gesichert.'],
+ d:['Wird diskutiert','Hinweise aus Tier-, In-vitro- oder Beobachtungsstudien; Kausalität beim Menschen nicht gesichert, keine abschließende Bewertung.'],
+ u:['Kein Risiko bekannt','EU-zugelassen; nach aktueller EFSA-Bewertung bei Einhaltung des ADI bzw. üblicher Aufnahme keine Bedenken.'],
 };
 
 const EU=(y,n,t)=>[`EU-Verordnung ${y}/${n}${t?' – '+t:''}`,`https://eur-lex.europa.eu/eli/reg/${y}/${n}/oj`];

@@ -39,6 +39,7 @@ Die Texte fassen Bewertungen von EFSA, BfR, Verbraucherzentrale und EU-Recht (VO
 | `js/wirkung.js` | Mögliche Gesundheitswirkungen mit Belegstufe (belegt / wird diskutiert) und Quellen |
 | Zucker in Würfeln | Animierte Würfel pro 100 g oder ganze Packung (`sugarViz`, `drawSugar` in `js/app.js`), 1 Würfel ≈ 3 g, Farben nach WHO-Werten 25 g / 50 g |
 | Salz in Teelöffeln | Löffel füllen sich bis zur WHO-Tagesmenge (5 g = 1 Teelöffel), `saltViz`, `drawSalt` in `js/app.js` |
+| Energieverteilung | `metrics` in `js/app.js`: % Energie nach Atwater-Faktoren (LMIV), Energiedichte, Zucker- und SFA-Anteil, Protein- und Ballaststoffdichte, Natrium – mit Referenzwerten |
 | `js/quiz.js` | Etiketten-Quiz: 10 Fragen pro Runde (Zucker-Vergleich, Würfel schätzen, E-Nummern, Stimmt das?), Rekord in `ec-quiz` |
 | `js/analyse.js` | Zerlegt Zutatenlisten, gleicht mit dem Lexikon ab |
 | `js/off.js` | Open-Food-Facts-Abfrage, Barcode-Prüfziffer |
