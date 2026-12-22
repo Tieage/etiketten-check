@@ -145,11 +145,11 @@ function render(){
  const img=p?.image&&!IN_CLAUDE?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer" data-fallback>`:`<span class="ph">${icon('box')}</span>`;
  const ps=profNames();
  const facts=[];
- if(p?.nutriscore)facts.push(`<div class="fact"><small>Nutri-Score</small><span class="val"><span class="ns ns-${p.nutriscore}">${p.nutriscore.toUpperCase()}</span><strong>${NS[p.nutriscore]}</strong></span></div>`);
- if(p?.nova)facts.push(`<div class="fact"><small>Verarbeitung</small><strong>${NOVA[p.nova]}</strong></div>`);
- if(vegan)facts.push(`<div class="fact"><small>Ernährung</small><strong>${vegan[0]}</strong></div>`);
- facts.push(`<div class="fact"><small>Zusatzstoffe</small><span class="big">${adds.length}</span></div>`);
- facts.push(`<div class="fact"><small>Allergene</small><span class="big">${r.al.length}</span></div>`);
+ if(p?.nutriscore)facts.push(`<div class="fact f-ns-${p.nutriscore}"><small>Nutri-Score</small><span class="val"><span class="ns ns-${p.nutriscore}">${p.nutriscore.toUpperCase()}</span><strong>${NS[p.nutriscore]}</strong></span></div>`);
+ if(p?.nova)facts.push(`<div class="fact f-nova-${p.nova}"><small>Verarbeitung</small><strong>${NOVA[p.nova]}</strong></div>`);
+ if(vegan)facts.push(`<div class="fact f-veg-${r.vegan}"><small>Ernährung</small><strong>${vegan[0]}</strong></div>`);
+ facts.push(`<div class="fact f-add"><small>Zusatzstoffe</small><span class="big">${adds.length}</span></div>`);
+ facts.push(`<div class="fact f-al"><small>Allergene</small><span class="big">${r.al.length}</span></div>`);
 
  R.innerHTML=`
  <div class="phead">${p?img:''}<div><h1>${esc(p?(p.name||'Unbenanntes Produkt'):'Deine Zutatenliste')}</h1><div class="meta">${p?esc([p.brand,p.quantity].filter(Boolean).join(' · ')||p.code):`${r.n} Zutaten`}</div></div></div>

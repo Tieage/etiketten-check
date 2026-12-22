@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Etiketten-Check</title>
 <meta name="claude:search" content="Eine schlanke App, die Lebensmitteletiketten in einfacher Sprache erklärt. Man scannt den Barcode, gibt die Nummer ein oder fügt die Zutatenliste ein und sieht jede Zutat und E-Nummer als aufklappbare Liste, dazu Allergene, Nährwert-Ampel, Nutri-Score, bessere Alternativen und Hinweise passend zum eigenen Profil. Mit durchsuchbarem Lexikon. Ähnlich wie ein Lebensmittel-Scanner.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#134a30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Etiketten">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="Zutatenlisten verstehen: Barcode scannen, Zusatzstoffe und Fachbegriffe in einfacher Sprache erklärt.">
@@ -47,7 +46,9 @@
 <main class="app">
  <!-- Start -->
  <section class="view" id="v-home">
-  <h1>Was steckt drin?</h1>
+  <div class="hero">
+  <svg class="deco" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 262) rotate(-12)"><path d="M-150-110h220l90 110-90 110h-220z" fill="currentColor"/><circle cx="70" cy="0" r="22" fill="var(--hero)"/><path d="M-112-34h130M-112 4h150M-112 42h100" stroke="var(--hero)" stroke-width="22" stroke-linecap="round"/></g></svg>
+  <h1>Was steckt <em>drin?</em></h1>
   <p class="lead">Barcode scannen und jede Zutat in einfacher Sprache verstehen.</p>
   <p class="note" id="scanNote" hidden>In dieser Vorschau sind Kamera und Produktsuche gesperrt. Füge die Zutatenliste ein oder fotografiere das Etikett.</p>
 
@@ -57,6 +58,7 @@
     <input id="code" inputmode="numeric" autocomplete="off" placeholder="Barcode-Nummer" aria-label="Barcode-Nummer">
     <button type="submit" aria-label="Produkt suchen"><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></button>
    </form>
+  </div>
   </div>
 
   <div class="row" id="moreRow">
