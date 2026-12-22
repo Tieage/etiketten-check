@@ -238,3 +238,33 @@ details.more>summary::-webkit-details-marker{display:none}
 .comp .clist li span{flex:1;line-height:1.2}
 .comp .clist li b{font-weight:700}
 .comp[data-sel]:not([data-sel=""]) [data-k]:not(.on){opacity:.3}
+
+/* Spielerisches: Zucker in Würfeln */
+.sugar{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:14px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;min-height:38px;font-size:14px;font-weight:600;color:var(--mut);padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.sbig{margin:0 0 12px;font-size:17px;font-weight:600}
+.sbig b{font-size:44px;font-weight:800;font-stretch:75%;line-height:1;margin-right:4px;vertical-align:-4px}
+.sbig span{display:block;font-size:14.5px;font-weight:500;color:var(--mut);margin-top:2px}
+.cubes{display:flex;flex-wrap:wrap;gap:5px;min-height:28px;align-items:center}
+.cubes i{width:24px;height:24px;border-radius:5px;background:linear-gradient(145deg,#fff 0 45%,#ecebe4);box-shadow:inset 0 0 0 1px #d8d6cc,inset -3px -3px 0 #e2e0d6,0 2px 0 #0000001a;animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
+.cubes i.k2{background:linear-gradient(145deg,#fff4d6 0 45%,#f7dfa0);box-shadow:inset 0 0 0 1px #e9c66d,inset -3px -3px 0 #efd38a,0 2px 0 #0000001a}
+.cubes i.k3{background:linear-gradient(145deg,#ffe1d9 0 45%,#f8b3a2);box-shadow:inset 0 0 0 1px #ec8f78,inset -3px -3px 0 #f2a593,0 2px 0 #0000001a}
+.cubes .more{font-weight:800;font-stretch:75%;font-size:20px;color:var(--warn);margin-left:4px;animation:pop .4s 1.4s both}
+@keyframes drop{0%{opacity:0;transform:translateY(-46px) rotate(-25deg)}70%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+.skey{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.skey li{display:flex;align-items:center;gap:6px}
+.skey i{width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px #d8d6cc;background:#fff}
+.skey .k2 i{background:#f7dfa0;box-shadow:inset 0 0 0 1px #e9c66d}.skey .k3 i{background:#f8b3a2;box-shadow:inset 0 0 0 1px #ec8f78}
+
+/* Bewegung im Ergebnis */
+.gall li{animation:pop .35s both}
+.gcount li{animation:rise .45s both}.gcount li:nth-child(2){animation-delay:.08s}.gcount li:nth-child(3){animation-delay:.16s}.gcount li:nth-child(4){animation-delay:.24s}
+.comp .cbar i{transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.comp .cbar i:nth-child(2){animation-delay:.1s}.comp .cbar i:nth-child(3){animation-delay:.2s}.comp .cbar i:nth-child(4){animation-delay:.3s}.comp .cbar i:nth-child(5){animation-delay:.4s}.comp .cbar i:nth-child(6){animation-delay:.5s}
+.nut .bar i{transform-origin:left;animation:grow .9s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes grow{0%{transform:scaleX(0)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.cubes i,.cubes .more,.gall li,.gcount li,.comp .cbar i,.nut .bar i{animation:none}}

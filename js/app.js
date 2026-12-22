@@ -123,6 +123,57 @@ function glance(r){
  <p class="gh2">Alle Zutaten – die erste ist am meisten enthalten</p><ul class="gall">${chips}</ul></div>`;
 }
 
+// ---------- Zucker in Würfeln (spielerisch) ----------
+const CUBE=3; // 1 Stück Würfelzucker ≈ 3 g
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+// Packungsinhalt in g/ml aus "500 g", "1,5 l", "6 x 330 ml"
+function packAmount(q){
+ const s=String(q||'').toLowerCase().replace(',', '.');
+ const m=/(?:(\d+)\s*[x×]\s*)?(\d+(?:\.\d+)?)\s*(kg|g|ml|cl|l)\b/.exec(s);if(!m)return null;
+ const f={kg:1000,g:1,l:1000,cl:10,ml:1}[m[3]];const v=(m[1]?+m[1]:1)*parseFloat(m[2])*f;
+ return v>0&&v<20000?v:null;
+}
+function sugarViz(p){
+ const g=p.nutr?.sugar;if(g==null)return '';
+ const pack=packAmount(p.quantity),u=p.drink?'ml':'g';
+ return `<h2 class="sec">Zucker in Würfeln</h2><div class="sugar" id="sugar" data-g="${g}" data-pack="${pack||''}" data-u="${u}">
+ ${pack?`<div class="seg" role="group" aria-label="Menge"><button data-sv="100" aria-pressed="true">100 ${u}</button><button data-sv="pack" aria-pressed="false">Packung · ${fmt(pack)} ${u}</button></div>`:''}
+ <p class="sbig" aria-live="polite"></p><div class="cubes" aria-hidden="true"></div>
+ <ul class="skey"><li class="k1"><i></i>bis 25 g: WHO-Wunschwert pro Tag</li><li class="k2"><i></i>bis 50 g: WHO-Höchstwert</li><li class="k3"><i></i>darüber</li></ul>
+ </div><p class="fine">1 Würfel ≈ 3 g. Die WHO empfiehlt höchstens 50 g freien Zucker am Tag, besser unter 25 g. Der Wert auf der Packung zählt auch natürlichen Zucker mit, z. B. aus Milch oder Obst.</p>`;
+}
+function countUp(el,to,suffix=''){
+ if(RM.matches){el.textContent=fmt(to)+suffix;return}
+ const t0=performance.now(),d=700;
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e*10)/10)+suffix;if(k<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+function drawSugar(mode){
+ const box=$('#sugar');if(!box)return;
+ const g100=+box.dataset.g,pack=+box.dataset.pack||0,u=box.dataset.u;
+ const grams=mode==='pack'&&pack?g100*pack/100:g100;
+ const n=Math.round(grams/CUBE),show=Math.min(n,60);
+ box.querySelectorAll('[data-sv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sv===mode));
+ const big=box.querySelector('.sbig');
+ if(!n){big.innerHTML='<b>0</b> Würfel – praktisch kein Zucker.';box.querySelector('.cubes').innerHTML='';return}
+ big.innerHTML=`<b class="cnt">0</b> Würfel Zucker <span>= ${fmt(grams)} g${mode==='pack'?' in der ganzen Packung':' in 100 '+u}</span>`;
+ countUp(big.querySelector('.cnt'),n);
+ const step=Math.min(45,1400/Math.max(show,1));
+ box.querySelector('.cubes').innerHTML=Array.from({length:show},(_,i)=>{const gr=(i+1)*CUBE;return `<i class="${gr<=25?'k1':gr<=50?'k2':'k3'}" style="animation-delay:${Math.round(i*step)}ms"></i>`}).join('')+(n>show?`<span class="more">+ ${n-show}</span>`:'');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#sugar [data-sv]');if(b)drawSugar(b.dataset.sv)});
+
+// Ergebnis lebendig machen: Zahlen zählen hoch, Inhalte erscheinen nacheinander
+function animateResult(){
+ const R=$('#res');
+ R.querySelectorAll('.gcount b,.fact .big').forEach(b=>{const v=parseFloat(b.textContent);if(!isNaN(v))countUp(b,v)});
+ R.querySelectorAll('.gall li').forEach((li,i)=>li.style.animationDelay=Math.min(i*40,800)+'ms');
+ if($('#sugar')){
+  const go=()=>drawSugar('100');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{threshold:.3});io.observe($('#sugar'))}else go();
+ }
+}
+
 function render(){
  const R=$('#res');
  if(!text&&!prod){R.innerHTML='';return}
@@ -157,7 +208,7 @@ function render(){
  ${text?glance(r):''}
  <p class="profsum">${ps.length?`Geprüft für: ${esc(ps.join(', '))} · `:''}<button class="link" data-go2="profil">${ps.length?'Profil ändern':'Profil anlegen für persönliche Hinweise'}</button></p>
  <div class="facts">${facts.slice(0,3).join('')}</div>
- ${p?composition(p):''}
+ ${p?composition(p)+sugarViz(p):''}
 
  ${p&&!text?`<h2 class="sec">Zutaten</h2><p class="none">Für dieses Produkt ist noch keine Zutatenliste hinterlegt. <button class="link" id="addText">Zutaten abtippen</button> oder bei <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts ergänzen</a>.</p>`:''}
  ${text?`<h2 class="sec">Zutaten &amp; Zusatzstoffe · ${sorted.length}</h2>${legend()}
@@ -174,6 +225,7 @@ function render(){
  ${text?`<details class="more" style="margin-top:22px"><summary>Zutatenliste${p?' laut Open Food Facts':''}</summary><p class="ingr">${esc(text)}</p><div class="row"><button class="ghost" id="editText">Bearbeiten</button></div></details>`:''}
  ${r.cls.length?`<details class="more"><summary>Was bedeuten ${esc(r.cls.map(i=>L[i].n).join(', '))}?</summary><div class="list">${r.cls.map(i=>item(L[i])).join('')}</div></details>`:''}
  ${p?`<p class="fine" style="margin-top:18px">Daten: <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts</a> · Barcode ${esc(p.code)} · von Freiwilligen gepflegt, bitte mit der Packung vergleichen.</p>`:''}`;
+ animateResult();
 }
 
 // Zutat im Überblick antippen: Eintrag in der Liste öffnen und hinscrollen

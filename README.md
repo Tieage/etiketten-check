@@ -37,6 +37,7 @@ Die Texte fassen Bewertungen von EFSA, BfR, Verbraucherzentrale und EU-Recht (VO
 | `css/app.css` | Gestaltung |
 | `js/lexikon.js` | Lexikon, Allergene, Erkennungsmuster |
 | `js/wirkung.js` | Mögliche Gesundheitswirkungen mit Belegstufe (belegt / wird diskutiert) und Quellen |
+| Zucker in Würfeln | Animierte Würfel pro 100 g oder ganze Packung (`sugarViz`, `drawSugar` in `js/app.js`), 1 Würfel ≈ 3 g, Farben nach WHO-Werten 25 g / 50 g |
 | `js/analyse.js` | Zerlegt Zutatenlisten, gleicht mit dem Lexikon ab |
 | `js/off.js` | Open-Food-Facts-Abfrage, Barcode-Prüfziffer |
 | `js/scanner.js` | Kamera- und Foto-Barcode-Erkennung |
