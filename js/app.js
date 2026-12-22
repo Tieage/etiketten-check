@@ -1,6 +1,7 @@
 // Oberfläche des Etiketten-Checks: Ansichten Start, Ergebnis, Lexikon, Profil.
 import {L,STAT,AL,prepAl} from './lexikon.js';
 import {W,STUFE,stufe} from './wirkung.js';
+import {initQuiz} from './quiz.js';
 // Belegstufe an jeden Eintrag hängen; Stoffe mit Risiko-Hinweis nicht grün anzeigen
 for(const e of L){e.h=stufe(e);if(e.h&&e.h!=='u'&&e.s==='ok')e.s='info'}
 import {analyze,alName} from './analyse.js';
@@ -19,7 +20,7 @@ let text='';           // aktuelle Zutatenliste
 let last=null;         // letztes Analyse-Ergebnis
 
 // ---------- Ansichten ----------
-const VIEWS={home:'#v-home',ergebnis:'#v-result',lexikon:'#v-lex',profil:'#v-prof'};
+const VIEWS={home:'#v-home',ergebnis:'#v-result',lexikon:'#v-lex',quiz:'#v-quiz',profil:'#v-prof'};
 function view(){
  let v=location.hash.slice(1);
  if(!VIEWS[v]||(v==='ergebnis'&&!text&&!prod))v='home';
@@ -27,6 +28,7 @@ function view(){
  document.querySelectorAll('.nav [data-go]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===(v==='ergebnis'?'home':v)));
  document.querySelectorAll('.nav [data-go]').forEach(b=>{if(b.hasAttribute('aria-current'))b.setAttribute('aria-current','page')});
  if(v==='lexikon')lex();
+ if(v==='quiz')QUIZ.open();
  if(v==='ergebnis')render();
  return v;
 }
@@ -40,6 +42,7 @@ $('#back').addEventListener('click',()=>go('home'));
 // ---------- Profil ----------
 const PROF={al:AL.map(a=>[a[0],a[1]]),di:[['vegan','Vegan'],['vegi','Vegetarisch']],si:[['k','Für Kinder'],['a','Asthma / Sulfit-empfindlich'],['n','Nierenerkrankung'],['p','Phenylketonurie (PKU)'],['s','Schwanger / stillend']]};
 const prof=store.get('ec-prof',{});
+const QUIZ=initQuiz($('#quiz'),store);
 const tg=(id,lab)=>`<label class="tg"><input type="checkbox" id="p-${id}"${prof[id]?' checked':''}><span>${esc(lab)}</span></label>`;
 $('#pAl').innerHTML=PROF.al.map(p=>tg(p[0],p[1])).join('');
 $('#pDi').innerHTML=PROF.di.map(p=>tg(p[0],p[1])).join('');
@@ -123,6 +126,31 @@ function glance(r){
  <p class="gh2">Alle Zutaten – die erste ist am meisten enthalten</p><ul class="gall">${chips}</ul></div>`;
 }
 
+// ---------- Salz in Teelöffeln ----------
+// 1 Teelöffel ≈ 5 g = WHO-Höchstmenge pro Tag
+const SPOON=`<svg viewBox="0 0 60 104" aria-hidden="true"><defs><clipPath id="§"><ellipse cx="30" cy="30" rx="23" ry="27"/></clipPath></defs><rect class="hd" x="25.5" y="54" width="9" height="48" rx="4.5"/><ellipse class="bw" cx="30" cy="30" rx="23" ry="27"/><g clip-path="url(#§)"><rect class="salt" x="5" y="2" width="50" height="56"/><circle class="gr" cx="20" cy="40" r="2"/><circle class="gr" cx="34" cy="48" r="1.6"/><circle class="gr" cx="42" cy="36" r="1.8"/><circle class="gr" cx="26" cy="24" r="1.5"/><circle class="gr" cx="38" cy="18" r="1.4"/></g><ellipse class="rim" cx="30" cy="30" rx="23" ry="27"/></svg>`;
+function saltViz(p){
+ const g=p.nutr?.salt;if(g==null)return '';
+ const pack=packAmount(p.quantity),u=p.drink?'ml':'g';
+ return `<h2 class="sec">Salz in Teelöffeln</h2><div class="salty" id="salt" data-g="${g}" data-pack="${pack||''}" data-u="${u}">
+ ${pack?`<div class="seg" role="group" aria-label="Menge"><button data-st="100" aria-pressed="true">100 ${u}</button><button data-st="pack" aria-pressed="false">Packung · ${fmt(pack)} ${u}</button></div>`:''}
+ <p class="sbig" aria-live="polite"></p><div class="spoons" aria-hidden="true"></div><div class="smeter"><i></i></div>
+ </div><p class="fine">1 Teelöffel ≈ 5 g Salz – so viel empfiehlt die WHO höchstens für einen ganzen Tag.</p>`;
+}
+function drawSalt(mode){
+ const box=$('#salt');if(!box)return;
+ const g100=+box.dataset.g,pack=+box.dataset.pack||0,u=box.dataset.u;
+ const g=mode==='pack'&&pack?g100*pack/100:g100,pct=Math.round(g/5*100);
+ box.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===mode));
+ const big=box.querySelector('.sbig');
+ big.innerHTML=`<b class="cnt">0</b><b>%</b> der WHO-Tagesmenge <span>= ${fmt(g)} g Salz ${mode==='pack'?'in der ganzen Packung':'in 100 '+u}</span>`;
+ countUp(big.querySelector('.cnt'),pct);
+ const full=Math.floor(g/5),part=g/5-full,n=Math.min(full+(part>0.02?1:0),8);
+ box.querySelector('.spoons').innerHTML=Array.from({length:Math.max(n,1)},(_,i)=>{const f=i<full?1:part;return `<span class="spoon${g/5>1&&i>=1?' over':''}" style="--f:${Math.max(f,g<0.05?0:.04).toFixed(3)};animation-delay:${i*180}ms">${SPOON.replaceAll('§','sp'+mode+i)}</span>`}).join('')+(full+1>8?`<span class="more">+ ${Math.ceil(g/5)-8}</span>`:'');
+ const m=box.querySelector('.smeter');m.className='smeter'+(pct>100?' hi':pct>=30?' mid':'');m.firstElementChild.style.setProperty('--w',Math.min(pct,100)+'%');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#salt [data-st]');if(b)drawSalt(b.dataset.st)});
+
 // ---------- Zucker in Würfeln (spielerisch) ----------
 const CUBE=3; // 1 Stück Würfelzucker ≈ 3 g
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -172,6 +200,10 @@ function animateResult(){
   const go=()=>drawSugar('100');
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{threshold:.3});io.observe($('#sugar'))}else go();
  }
+ if($('#salt')){
+  const go=()=>drawSalt('100');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{threshold:.3});io.observe($('#salt'))}else go();
+ }
 }
 
 function render(){
@@ -208,7 +240,7 @@ function render(){
  ${text?glance(r):''}
  <p class="profsum">${ps.length?`Geprüft für: ${esc(ps.join(', '))} · `:''}<button class="link" data-go2="profil">${ps.length?'Profil ändern':'Profil anlegen für persönliche Hinweise'}</button></p>
  <div class="facts">${facts.slice(0,3).join('')}</div>
- ${p?composition(p)+sugarViz(p):''}
+ ${p?composition(p)+sugarViz(p)+saltViz(p):''}
 
  ${p&&!text?`<h2 class="sec">Zutaten</h2><p class="none">Für dieses Produkt ist noch keine Zutatenliste hinterlegt. <button class="link" id="addText">Zutaten abtippen</button> oder bei <a href="${esc(productUrl(p.code))}" target="_blank" rel="noopener">Open Food Facts ergänzen</a>.</p>`:''}
  ${text?`<h2 class="sec">Zutaten &amp; Zusatzstoffe · ${sorted.length}</h2>${legend()}
